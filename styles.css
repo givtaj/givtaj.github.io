@@ -99,7 +99,10 @@ h3 a:hover, h3 a:focus-visible { text-decoration: underline; text-decoration-thi
 code { font-family: ui-monospace, monospace; font-size: .9em; color: var(--text); }
 
 footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.75rem; }
-.stack { display: block; width: min(18.75rem, 76%); height: auto; }
+.stack { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem; }
+.stack img { display: block; width: auto; height: 1.625rem; }
+.stack > img { width: min(18.75rem, 100%); height: auto; }
+.stack a { display: block; border-radius: .4rem; }
 
 @media (max-width: 40rem) {
   .intro { position: relative; display: block; padding: 2.75rem 0 2.25rem; }
