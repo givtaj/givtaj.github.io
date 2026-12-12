@@ -3,7 +3,7 @@
   .hero[data-scene="seeruntime"]:not(.lab) h1 { font-size: min(7.25vw, 8rem); }
   .hero:not(.lab, .expanded) .actions { width: fit-content; }
 }
-.sim-actions, .lab-live, .view-toggle, .product-card span {
+.sim-actions, .lab-live, .view-toggle, .product-site span, .product-case {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,6 +36,7 @@
   perspective: 1300px;
 }
 .product-card {
+  position: relative;
   display: block;
   background: #0c0d19;
   border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
@@ -51,9 +52,12 @@
   transform: translateZ(-800px) rotateY(-60deg) rotateX(20deg) scale(.5);
 }
 .product-card img { width: 100%; height: auto; display: block; }
-.product-card span { font-size: .88rem; font-weight: 540; padding: 13px; gap: 12px; }
-.product-card span svg { color: var(--accent); }
-.product-card:is(:hover, :focus-visible) { transform: none; color: var(--accent); }
+.product-site { display: block; }
+.product-site span, .product-case { width: 50%; min-height: 46px; font-size: .88rem; font-weight: 540; gap: .55em; }
+.product-case { position: absolute; right: 0; bottom: 0; border-left: 1px solid var(--line); }
+.product-card svg, .product-card a:is(:hover, :focus-visible) { color: var(--accent); }
+.product-card a:focus-visible { outline-offset: -3px; }
+.product-card:is(:hover, :focus-within) { transform: none; }
 .sky { transition: opacity .6s; }
 .previewing .sky { opacity: .27; pointer-events: none; }
 @media (max-width: 1030px) {
@@ -65,7 +69,7 @@
   .product-view, .view-toggle { left: 50%; }
   .product-view { top: 64%; width: min(82vw, 40svh); }
   .product-card { transform: rotateX(4deg) rotateY(-7deg); }
-  .product-card span { padding: 9px; font-size: .8rem; }
+  .product-site span, .product-case { min-height: 40px; font-size: .8rem; }
   .view-toggle { top: 84.5%; font-size: .77rem; padding: 6px 14px; min-height: 38px; }
 }
 @media (max-width: 390px) {
@@ -192,6 +196,9 @@
 .step-head, .step-buttons, .step-links, .step-links a { display: flex; align-items: center; }
 .step-head { justify-content: space-between; gap: 8px; }
 .step-head .eyebrow { gap: 13px; letter-spacing: .13em; }
+.step-site { display: inline-flex; align-items: center; gap: .4em; min-height: 41px; }
+.step-site:hover { text-decoration: underline; text-underline-offset: .3em; }
+.step-site svg { width: 1.1em; }
 .step-number { border-right: 1px solid #ffffff4d; padding-right: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .step-buttons { gap: 8px; }
 .step-buttons button:first-child svg { rotate: 180deg; }

@@ -137,8 +137,10 @@
       action.href=labLink.href=scene.url;
       labLink.textContent=index?'Live demo ↗':'Full story ↓';
       if (index) {
-        $('.product-card').href='./projects/'+scene.slug+'/index.html';
-        $('.product-card').setAttribute('aria-label','Read the '+scene.name+' case study');
+        $('.product-site').href=scene.website;
+        $('.product-site').setAttribute('aria-label','Visit the '+scene.name+' website');
+        $('.product-case').href='./projects/'+scene.slug+'/index.html';
+        $('.product-case').setAttribute('aria-label','Read the '+scene.name+' case study');
         $('.product-card img').alt=scene.name+' website preview';
       }
       // Match the tab order to the primary action shown on the left.

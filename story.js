@@ -124,6 +124,8 @@
     root.style.setProperty('--accent',project.accent);
     $('.step-number').textContent = '0'+(current+1)+' / 0'+journey.length;
     $('.step-name').textContent = project.name;
+    $('.step-site').href = project.website;
+    $('.step-site').setAttribute('aria-label',project.name+' website');
     $('.perspective h3').textContent = project.question;
     $('.situation').textContent = step.context;
     controls.forEach((button,i) => { button.textContent = step.cases[i][0]; });

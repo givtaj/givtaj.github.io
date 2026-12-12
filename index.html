@@ -99,10 +99,13 @@
         <span>Preview site</span>
       </button>
       <div class="product-view" id="product-view" inert>
-        <a class="product-card">
-          <img width="1366" height="850" alt="">
-          <span>Read case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
+        <div class="product-card">
+          <a class="product-site">
+            <img width="1366" height="850" alt="">
+            <span>Website <svg aria-hidden="true"><use href="#external"/></svg></span>
+          </a>
+          <a class="product-case">Case study <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
       <div class="hint"><p class="event"></p><p>Drag to rotate <span>or use the arrow keys</span></p></div>
       <div class="controls wrap">
@@ -159,7 +162,7 @@
         </div>
         <div class="perspective">
           <div class="step-head">
-            <div class="eyebrow"><span class="step-number"></span><span class="step-name"></span></div>
+            <div class="eyebrow"><span class="step-number"></span><a class="step-site"><span class="step-name"></span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
             <div class="step-buttons">
               <button type="button" aria-label="Previous perspective"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
               <button type="button" aria-label="Next perspective"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -193,6 +196,7 @@
           </a>
           <p>Step through Rust’s Tokio runtime as an idle worker takes two tasks from a busy worker’s queue.</p>
           <div class="project-actions">
+            <a href="https://seeruntime.com/" aria-label="SeeRunTime website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://seeruntime.com/#v=1&amp;model=tokio&amp;scenario=stealing&amp;event=steal" aria-label="Open lesson on SeeRunTime">Open lesson <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/seeruntime/demo" aria-label="3D demo of SeeRunTime"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
           </div>
@@ -205,8 +209,10 @@
           </a>
           <p>Pause a request in Chrome, edit one JSON field and see which title reaches the app.</p>
           <div class="project-actions">
+            <a href="https://stoplight.givtaj.workers.dev/" aria-label="Stoplight website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://stoplight.givtaj.workers.dev/#demo" aria-label="Try the editor on Stoplight">Try the editor <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/stoplight/demo" aria-label="3D demo of Stoplight"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+            <a href="https://github.com/givtaj/stoplight" aria-label="Stoplight source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
         </article>
         <article id="sleepapi" aria-labelledby="sleepapi-title" style="--accent: #ffb083">
@@ -217,8 +223,10 @@
           </a>
           <p>Simulate a provider accepting an email and dropping the reply. Should the worker send it again?</p>
           <div class="project-actions">
+            <a href="https://sleepapi.givtaj.workers.dev/" aria-label="SleepAPI website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://sleepapi.givtaj.workers.dev/#demo" aria-label="Try a lost reply on SleepAPI">Try a lost reply <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/sleepapi/demo" aria-label="3D demo of SleepAPI"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+            <a href="https://github.com/givtaj/sleepapi" aria-label="SleepAPI source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
         </article>
         <article id="rusta-pitest" aria-labelledby="rusta-pitest-title" style="--accent: #ffd378">
@@ -229,8 +237,10 @@
           </a>
           <p>Compare two ways to send traffic through a one-second stall, then inspect the responses.</p>
           <div class="project-actions">
+            <a href="https://rusta-pitest.givtaj.workers.dev/" aria-label="rusta-pitest website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://rusta-pitest.givtaj.workers.dev/#report" aria-label="Inspect report on rusta-pitest">Inspect report <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/rusta-pitest/demo" aria-label="3D demo of rusta-pitest"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+            <a href="https://github.com/givtaj/rusta-pitest" aria-label="rusta-pitest source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
         </article>
         <article id="ebpf-tracker" aria-labelledby="ebpf-tracker-title" style="--accent: #89b6ff">
@@ -241,8 +251,10 @@
           </a>
           <p>Replay two file opens from a Rust service and compare what Linux returned for each path.</p>
           <div class="project-actions">
+            <a href="https://ebpf-tracker.givtaj.workers.dev/" aria-label="ebpf-tracker website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://ebpf-tracker.givtaj.workers.dev/#explorer" aria-label="Explore trace on ebpf-tracker">Explore trace <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/ebpf-tracker/demo" aria-label="3D demo of ebpf-tracker"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+            <a href="https://github.com/givtaj/ebpf-tracker" aria-label="ebpf-tracker source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
         </article>
         <article id="daedlo" aria-labelledby="daedlo-title" style="--accent: #7bf0c4">
@@ -253,8 +265,10 @@
           </a>
           <p>The app says “Saved.” Reload the page and compare what you see with an independent API read.</p>
           <div class="project-actions">
+            <a href="https://daedlo.com/" aria-label="Daedlo website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://daedlo.com/demo.html#roots-recording" aria-label="View recording on Daedlo">View recording <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/daedlo/demo" aria-label="3D demo of Daedlo"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+            <a href="https://github.com/givtaj/daedlo" aria-label="Daedlo source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
         </article>
         <!-- /project grid -->

@@ -155,6 +155,8 @@ h1 span, .next svg { color: var(--accent); }
   margin-right: 22px;
 }
 .bar svg { color: var(--accent); }
+.bar span { display: inline-flex; align-items: center; gap: .35em; color: var(--accent); }
+.preview:hover .bar span { text-decoration: underline; text-underline-offset: .25em; }
 .preview img { display: block; width: 100%; height: auto; }
 
 .story, .resources, footer { border-top: 1px solid var(--rule); }
@@ -234,6 +236,7 @@ footer { gap: 1rem; flex-wrap: wrap; padding-block: clamp(2rem, 4.5vw, 5rem); }
 @media (max-width: 23rem) {
   header, main, footer { width: calc(100% - 2rem); }
   nav .back svg { display: none; }
+  .bar i { display: none; }
   .actions { font-size: .82rem; gap: .4rem .8rem; }
   .primary { padding-inline: 1em; }
   footer .back { width: 100%; }

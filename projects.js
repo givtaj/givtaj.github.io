@@ -1,4 +1,5 @@
-// The order follows the six perspectives in the request walkthrough.
+// The project grid and Next links use this order. The walkthrough has its own sequence.
+// Keep the website homepage separate from the specific example shown by the demo.
 const projects = [
   {
     slug: "seeruntime",
@@ -7,6 +8,7 @@ const projects = [
     category: "Runtime visualization",
     question: "Who picks up the next task?",
     summary: "Step through Rust’s Tokio runtime as an idle worker takes two tasks from a busy worker’s queue.",
+    website: "https://seeruntime.com/",
     live: "https://seeruntime.com/#v=1&model=tokio&scenario=stealing&event=steal",
     action: "Open lesson",
     repo: null,
@@ -34,6 +36,7 @@ const projects = [
     category: "Chrome extension",
     question: "What did the browser send?",
     summary: "Pause a request in Chrome, edit one JSON field and see which title reaches the app.",
+    website: "https://stoplight.givtaj.workers.dev/",
     live: "https://stoplight.givtaj.workers.dev/#demo",
     action: "Try the editor",
     repo: "https://github.com/givtaj/stoplight",
@@ -61,6 +64,7 @@ const projects = [
     category: "HTTP client testing",
     question: "Would a retry send it twice?",
     summary: "Simulate a provider accepting an email and dropping the reply. Should the worker send it again?",
+    website: "https://sleepapi.givtaj.workers.dev/",
     live: "https://sleepapi.givtaj.workers.dev/#demo",
     action: "Try a lost reply",
     repo: "https://github.com/givtaj/sleepapi",
@@ -88,6 +92,7 @@ const projects = [
     category: "API checks and load tests",
     question: "What can a load test miss?",
     summary: "Compare two ways to send traffic through a one-second stall, then inspect the responses.",
+    website: "https://rusta-pitest.givtaj.workers.dev/",
     live: "https://rusta-pitest.givtaj.workers.dev/#report",
     action: "Inspect report",
     repo: "https://github.com/givtaj/rusta-pitest",
@@ -115,6 +120,7 @@ const projects = [
     category: "Linux system calls",
     question: "Which file did the worker open?",
     summary: "Replay two file opens from a Rust service and compare what Linux returned for each path.",
+    website: "https://ebpf-tracker.givtaj.workers.dev/",
     live: "https://ebpf-tracker.givtaj.workers.dev/#explorer",
     action: "Explore trace",
     repo: "https://github.com/givtaj/ebpf-tracker",
@@ -142,6 +148,7 @@ const projects = [
     category: "Browser testing",
     question: "Did the change survive a reload?",
     summary: "The app says “Saved.” Reload the page and compare what you see with an independent API read.",
+    website: "https://daedlo.com/",
     live: "https://daedlo.com/demo.html#roots-recording",
     action: "View recording",
     repo: "https://github.com/givtaj/daedlo",

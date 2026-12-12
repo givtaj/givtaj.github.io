@@ -12,6 +12,8 @@ function card(project) {
   const { slug, accent } = project;
   const name = escape(project.name);
   const action = escape(project.action);
+  const source = project.repo ? `
+            <a href="${escape(project.repo)}" aria-label="${name} source on GitHub">${icon("github")} GitHub</a>` : "";
   return `        <article id="${slug}" aria-labelledby="${slug}-title" style="--accent: ${accent}">
           <a class="case-study" href="./projects/${slug}/index.html">
             <img src="./assets/sites/${slug}.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
@@ -20,8 +22,9 @@ function card(project) {
           </a>
           <p>${escape(project.summary)}</p>
           <div class="project-actions">
+            <a href="${escape(project.website)}" aria-label="${name} website">Website ${icon("external")}</a>
             <a href="${escape(project.live)}" aria-label="${action} on ${name}">${action} ${icon("external")}</a>
-            <a class="scene-jump" href="#scene/${slug}/demo" aria-label="3D demo of ${name}">${icon("cube")} 3D demo</a>
+            <a class="scene-jump" href="#scene/${slug}/demo" aria-label="3D demo of ${name}">${icon("cube")} 3D demo</a>${source}
           </div>
         </article>`;
 }

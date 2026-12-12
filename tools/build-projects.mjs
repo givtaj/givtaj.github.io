@@ -88,8 +88,8 @@ function page(project, next) {
           <a href="../../index.html#scene/${slug}/demo">${icon("cube")} Try simulation</a>
         </div>
       </div>
-      <a class="preview" href="${live}" aria-label="Open the ${name} demo">
-        <span class="bar" aria-hidden="true"><i></i>${new URL(project.live).hostname}${icon("external")}</span>
+      <a class="preview" href="${escape(project.website)}" aria-label="Visit the ${name} website">
+        <span class="bar" aria-hidden="true"><i></i>${new URL(project.website).hostname}<span>Website ${icon("external")}</span></span>
         <img src="../../assets/sites/${slug}.webp" width="1366" height="850" alt="${name} website preview" fetchpriority="high">
       </a>
     </section>

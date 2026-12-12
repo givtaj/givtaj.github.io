@@ -5,6 +5,7 @@
 }
 
 .project-grid article {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   scroll-margin-top: 2rem;
@@ -46,7 +47,7 @@
 .project-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(1.25rem, 2.4vw, 2rem);
+  gap: 0 clamp(1rem, 4cqw, 2rem);
   margin-top: auto;
 }
 
@@ -54,6 +55,16 @@
 .project-actions svg { width: 1.1em; height: 1.1em; color: var(--accent); }
 .project-actions .scene-jump { display: none; }
 body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex; }
+
+@container (max-width: 29rem) {
+  .project-actions {
+    display: grid;
+    grid-template-columns: max-content auto;
+    justify-items: start;
+    column-gap: clamp(1rem, 9cqw, 3rem);
+  }
+  .project-actions a { font-size: .9rem; }
+}
 
 .project-grid a:is(:hover, :focus-visible) { color: var(--accent); }
 .case-study:is(:hover, :focus-visible) img { outline-color: var(--accent); }
