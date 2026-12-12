@@ -434,14 +434,37 @@
     meshes = [];
   }
 
+  // Keep the HTML introduction as the first slide and the no-WebGL fallback.
+  const copy = hero.querySelector('.copy');
+  const category = copy.querySelector('.category');
+  const headline = copy.querySelector('.headline');
+  const summary = copy.querySelector('.summary');
+  const action = copy.querySelector('.cta');
+  const actionText = action.querySelector('span');
   const worlds = [
     { name: 'Stoplight', feature: 'Request interception', href: '#stoplight',
+      intro: {
+        category: category.textContent, heading: headline.textContent, summary: summary.textContent,
+        action: actionText.textContent, url: action.getAttribute('href')
+      },
       stages: [[.29,'Browser sends POST /api/notes'],[.63,'Stoplight holds the request for editing'],[1,'Edited request continues to the API']],
       accent: '#c4afff', angle: .39, tilt: .255, radius: 1 },
     { name: 'SleepAPI', feature: 'HTTP retries', href: '#sleepapi',
+      intro: {
+        category: 'HTTP client testing',
+        summary: 'Make an API return two 503s, then a 200. See how your HTTP client handles retries.',
+        action: 'View retry example',
+        url: 'https://github.com/givtaj/sleepapi#also-included-generic-retry-sequences-and-delays'
+      },
       stages: [[1/3,'First attempt · 503 Service Unavailable'],[2/3,'First retry · 503 Service Unavailable'],[1,'Second retry · 200 OK']],
       accent: '#ffb083', angle: -.24, tilt: .48, radius: 1.16 },
     { name: 'SeeRunTime', feature: 'Tokio work stealing', href: '#seeruntime',
+      intro: {
+        category: 'Interactive runtime lessons',
+        summary: 'Step through Rust’s Tokio runtime as an idle worker takes two tasks from a busy worker’s queue.',
+        action: 'Explore the lesson',
+        url: document.querySelector('#seeruntime .lesson-link').href
+      },
       stages: [[.37,'Worker A has four queued tasks'],[.73,'Worker B takes two tasks from A'],[1,'Each worker now has two queued tasks']],
       accent: '#83e7fb', angle: -.32, tilt: .42, radius: .92 }
   ];
@@ -468,9 +491,14 @@
   }
 
   function label() {
-    hero.style.setProperty('--accent', worlds[current].accent);
-    controls.querySelector('.count').textContent = String(current+1).padStart(2,'0');
     const world = worlds[current];
+    hero.style.setProperty('--accent', world.accent);
+    controls.querySelector('.count').textContent = String(current+1).padStart(2,'0');
+    category.textContent = world.intro.category;
+    headline.textContent = world.intro.heading ?? world.name;
+    summary.textContent = world.intro.summary;
+    actionText.textContent = world.intro.action;
+    action.href = world.intro.url;
     project.href = world.href;
     project.querySelector('.world').textContent = world.name;
     project.querySelector('.feature').textContent = world.feature;
@@ -543,6 +571,8 @@
     focus = paused ? Number(expanded) : clamp(focus + dt*(expanded ? 1.15 : -1.15),0,1);
     if (phase < 1) {
       phase = paused ? 1 : Math.min(1,phase+dt/1.1);
+      // Use the scene clock so rapid clicks and paused transitions stay in sync.
+      copy.style.opacity = Math.min(1, Math.abs(phase - .5) * 4);
       if (phase >= .5 && pending !== current) {
         current = pending;
         eventTime = .03;
