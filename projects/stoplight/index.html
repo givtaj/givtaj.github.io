@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Generated from projects.js by tools/build-projects.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070811">
+  <title>Stoplight · Aidin Givtaj</title>
+  <meta name="description" content="See how Stoplight lets you pause a Fetch or XHR request in one Chrome tab, inspect the JSON and choose which version to send.">
+  <meta name="author" content="Aidin Givtaj">
+  <link rel="canonical" href="https://givtaj.github.io/projects/stoplight/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aidin Givtaj">
+  <meta property="og:url" content="https://givtaj.github.io/projects/stoplight/">
+  <meta property="og:title" content="Stoplight · Aidin Givtaj">
+  <meta property="og:description" content="See how Stoplight lets you pause a Fetch or XHR request in one Chrome tab, inspect the JSON and choose which version to send.">
+  <meta property="og:image" content="https://givtaj.github.io/assets/social/stoplight.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stoplight by Aidin Givtaj · Chrome extension">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stoplight · Aidin Givtaj">
+  <meta name="twitter:description" content="See how Stoplight lets you pause a Fetch or XHR request in one Chrome tab, inspect the JSON and choose which version to send.">
+  <meta name="twitter:image" content="https://givtaj.github.io/assets/social/stoplight.jpg">
+  <link rel="icon" href="../../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../case.css">
+  <noscript><style>.actions a[href*="#scene/"], header .back { display: none; }</style></noscript>
+  <script defer src="../../case.js"></script>
+</head>
+<body style="--accent: #ff8d8a">
+  <div class="art" style="background-image: url(../../assets/stoplight-scene.webp)" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="../../index.html" aria-label="Aidin Givtaj home">
+      <img src="../../assets/monogram.svg" alt="" width="54" height="30"><span>Aidin Givtaj</span>
+    </a>
+    <nav aria-label="Project">
+      <a class="back" href="../../index.html#request/stoplight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Follow a request</a>
+      <button type="button" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-2.5 8-2.6 2.6a5.3 5.3 0 0 1-7.5-7.5L5 9.5M11.5 7l2.6-2.6a5.3 5.3 0 0 1 7.5 7.5L19 14.5"/></svg><span aria-live="polite">Copy link</span></button>
+      <input id="url" aria-label="Copy this page link" value="https://givtaj.github.io/projects/stoplight/" readonly hidden>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="label category">Chrome extension</p>
+        <h1 id="name">Stoplight<span aria-hidden="true">.</span></h1>
+        <p class="summary">Pause a request in Chrome, edit one JSON field and see which title reaches the app.</p>
+        <div class="actions">
+          <a class="primary" href="https://stoplight.givtaj.workers.dev/#demo">Try the editor <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+          <a href="../../index.html#scene/stoplight/demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> Try simulation</a>
+        </div>
+      </div>
+      <a class="preview" href="https://stoplight.givtaj.workers.dev/#demo" aria-label="Open the Stoplight demo">
+        <span class="bar" aria-hidden="true"><i></i>stoplight.givtaj.workers.dev<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></span>
+        <img src="../../assets/sites/stoplight.webp" width="1366" height="850" alt="Stoplight website preview" fetchpriority="high">
+      </a>
+    </section>
+    <div class="story">
+      <section>
+        <p class="label">Why I built it</p>
+        <h2>What did the browser send?</h2>
+        <p>When a saved note looks wrong, I want to compare what I typed with the JSON the browser sent. I built Stoplight to hold an outgoing request in Chrome’s side panel while I inspect it.</p>
+        <p>In the browser demo, I keep the form untouched and change just the title in the request body. You can send either version to the simulated app and compare the result without installing the extension.</p>
+      </section>
+      <section>
+        <h2 class="label">In the demo</h2>
+        <dl>
+          <div><dt>Form title</dt><dd>Red light</dd></div>
+          <div><dt>Continue unchanged</dt><dd>The app receives “Red light”.</dd></div>
+          <div><dt>Continue edited</dt><dd>The app receives “Green light”.</dd></div>
+        </dl>
+        <p class="takeaway">Changing one field while the form stays the same isolates the effect of the request body.</p>
+      </section>
+    </div>
+    <section class="resources">
+      <h2 class="label">Resources</h2>
+      <ul>
+        <li><a href="https://chromewebstore.google.com/detail/stoplight/hmiegichaapkmpplleopipdbpdfafhpk">Add to Chrome <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/stoplight#try-it-with-a-note">Try it with a note <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://stoplight.givtaj.workers.dev/#privacy">Permissions and privacy <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/stoplight">Source on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <a class="back" href="../../index.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> All projects</a>
+    <a class="next" style="--accent: #ffb083" href="../sleepapi/index.html" rel="next">
+      <span class="label">Next project</span>
+      <span>SleepAPI <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+    </a>
+  </footer>
+</body>
+</html>

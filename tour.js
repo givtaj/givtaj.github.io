@@ -18,6 +18,9 @@
   const chooser = $('#scenes');
   const menu = $('.project-link');
   const simulation = $('#simulation');
+  const preview = $('.product-view');
+  const toggle = $('.view-toggle');
+  const labLink = $('.lab-live');
   const diagram = createDiagram();
   const narrow = matchMedia('(max-width: 740px), (max-aspect-ratio: 4/5)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -32,54 +35,39 @@
       events:['A client submits a job','The API accepts the job','The queue holds the job','A worker runs the job']
     },
     {
-      slug:'sleepapi', name:'SleepAPI', feature:'HTTP retries',
-      category:'HTTP client testing',
-      summary:'Make an API return two 503s, then a 200. See how your HTTP client handles retries.',
-      action:'View retry example', url:'https://github.com/givtaj/sleepapi#also-included-generic-retry-sequences-and-delays',
-      accent:'#ffb083', hue:[1,.34,.11], angle:-.24, tilt:.48, radius:1.16,
+      slug:'sleepapi', feature:'HTTP retries',
+      hue:[1,.34,.11], angle:-.24, tilt:.48, radius:1.16,
       events:['First attempt · 503 Service Unavailable','First retry · 503 Service Unavailable','Second retry · 200 OK']
     },
     {
-      slug:'seeruntime', name:'SeeRunTime', feature:'Tokio work stealing',
-      category:'Interactive runtime lessons',
-      summary:'Step through Rust’s Tokio runtime as an idle worker takes two tasks from a busy worker’s queue.',
-      action:'Explore the lesson', url:$('#seeruntime .lesson-link').href,
-      accent:'#83e7fb', hue:[.06,.7,1], angle:-.32, tilt:.42, radius:.92,
+      slug:'seeruntime', feature:'Tokio work stealing',
+      hue:[.06,.7,1], angle:-.32, tilt:.42, radius:.92,
       events:['Worker A has four queued tasks','Worker B takes two tasks from A','Each worker now has two queued tasks']
     },
     {
-      slug:'daedlo', name:'Daedlo', feature:'Save verification',
-      category:'Browser testing',
-      summary:'A save button says “Saved.” Reload the page and check whether the change actually stuck.',
-      action:'Watch the demo', url:$('#daedlo .preview').href,
-      accent:'#7bf0c4', hue:[.04,.84,.53], angle:0, tilt:.25, radius:.95,
+      slug:'daedlo', feature:'Save verification',
+      hue:[.04,.84,.53], angle:0, tilt:.25, radius:.95,
       events:['Edit a name','Click Save','Reload the page','Verify the stored name']
     },
     {
-      slug:'stoplight', name:'Stoplight', feature:'Request interception',
-      category:'Chrome extension',
-      summary:'Pause an outgoing API request, edit the note in its body, then see what reaches the server.',
-      action:'Add to Chrome', url:$('#stoplight .source').href,
-      accent:'#ff8d8a', hue:[1,.055,.14], angle:0, tilt:.25, radius:1,
+      slug:'stoplight', feature:'Request interception',
+      hue:[1,.055,.14], angle:0, tilt:.25, radius:1,
       events:['Browser sends POST /api/notes','Stoplight holds the request for editing','Edited request continues to the API']
     },
     {
-      slug:'rusta-pitest', name:'rusta-pitest', feature:'Concurrent requests',
-      category:'API load testing',
-      summary:'Send concurrent requests to four endpoints and see how the number of clients affects throughput.',
-      action:'View sample reports', url:$('#rusta-pitest .source').href,
-      accent:'#ffd378', hue:[1,.56,.035], angle:0, tilt:.25, radius:.99,
+      slug:'rusta-pitest', feature:'Concurrent requests',
+      hue:[1,.56,.035], angle:0, tilt:.25, radius:.99,
       events:['Concurrent clients send requests to four endpoints']
     },
     {
-      slug:'ebpf-tracker', name:'ebpf-tracker', feature:'Linux system calls',
-      category:'Runtime tracing',
-      summary:'Replay a Linux service trace and follow the system calls each process made as it ran.',
-      action:'View on GitHub', url:$('#ebpf-tracker h3 a').href,
-      accent:'#89b6ff', hue:[.09,.29,1], angle:0, tilt:.25, radius:.95,
+      slug:'ebpf-tracker', feature:'Linux system calls',
+      hue:[.09,.29,1], angle:0, tilt:.25, radius:.95,
       events:['API · open a file','Worker · connect to a socket','Logger · write to the log']
     }
-  ];
+  ].map(scene => {
+    const project = projects.find(p => p.slug === scene.slug);
+    return project ? {...scene, ...project, url:project.live} : scene;
+  });
   let draw, current=-1, pending=0, direction=1, phase=1;
   let time=0, elapsed=.375, previous=0, frameId=0;
   let paused=reduced.matches, visible=true, expanded=false, focus=0;
@@ -108,15 +96,27 @@
       go(i,false);
     };
     $('.scene-list').append(link);
-    if (!i) return;
-    const jump=document.createElement('a');
-    jump.className='scene-jump';
-    jump.style.setProperty('--tone',s.accent);
-    jump.href=route(i,true);
-    jump.innerHTML='<svg aria-hidden="true"><use href="#cube"/></svg> Try simulation';
-    jump.setAttribute('aria-label','Try '+s.name+' simulation');
-    $('#'+s.slug).append(jump);
   });
+
+  function previewSite(open) {
+    hero.classList.toggle('previewing',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.querySelector('span').textContent=open?'Back to 3D':'Preview site';
+    preview.inert=!open;
+    if (open) {
+      $('.product-card img').src='./assets/sites/'+scenes[current].slug+'.webp';
+    }
+    invalidate();
+  }
+  toggle.onclick=()=>{
+    if (pending!==current || phase<1) {
+      phase=1;
+      copy.style.opacity=1;
+      copy.style.transform='';
+      showScene(pending,targetLab);
+    }
+    if (!toggle.hidden) previewSite(preview.inert);
+  };
 
   function showScene(index,lab) {
     const scene=scenes[index];
@@ -134,13 +134,20 @@
       headline.textContent=scene.name;
       summary.textContent=scene.summary;
       actionText.textContent=scene.action;
-      action.href=scene.url;
+      action.href=labLink.href=scene.url;
+      labLink.textContent=index?'Live demo ↗':'Full story ↓';
+      if (index) {
+        $('.product-card').href='./projects/'+scene.slug+'/index.html';
+        $('.product-card').setAttribute('aria-label','Read the '+scene.name+' case study');
+        $('.product-card img').alt=scene.name+' website preview';
+      }
       // Match the tab order to the primary action shown on the left.
       if (index && action.nextElementSibling===tryIt) action.before(tryIt);
       if (!index && tryIt.nextElementSibling===action) action.after(tryIt);
       tryLabel.textContent=index || !draw ? 'Try simulation' : 'Explore in 3D';
       [...$('.scene-list').children].forEach((item,i)=>item.setAttribute('aria-current',String(i===index)));
     }
+    toggle.hidden=!index||lab;
     const origin=document.activeElement;
     const fromArchive=origin.matches('.scene-jump,.technology-links a,.end-links a');
     const leaving=!lab&&example&&simulation.contains(origin);
@@ -157,6 +164,10 @@
 
   // The URL always identifies the selected project, never a user's edited note.
   function go(index,lab,step=0,store=true) {
+    if (!preview.inert) {
+      if (preview.contains(document.activeElement)) toggle.focus({preventScroll:true});
+      previewSite(false);
+    }
     if (store && location.hash!==route(index,lab)) history.pushState(null,'',route(index,lab));
     pending=index;
     targetLab=lab;
@@ -219,6 +230,7 @@
     invalidate();
   }
   function setExpanded(state) {
+    if (!preview.inert) previewSite(false);
     expanded=state;
     hero.classList.toggle('expanded',state);
     expand.title=state?'Exit scene view':'Expand scene';
@@ -230,9 +242,12 @@
   motion.onclick=()=>setPaused(!paused);
   expand.onclick=()=>setExpanded(!expanded);
   document.addEventListener('keydown',e=>{
-    if (chooser.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,select,textarea')) return;
+    if (chooser.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,select,textarea,#request')) return;
     if (e.key==='Escape') {
-      if (expanded) setExpanded(false);
+      if (!preview.inert && visible) {
+        previewSite(false);
+        toggle.focus({preventScroll:true});
+      } else if (expanded) setExpanded(false);
       else if (example&&visible) go(current,false);
       return;
     }
@@ -356,7 +371,7 @@
       if (phase>=.5 && (pending!==current || targetLab!==Boolean(example))) showScene(pending,targetLab);
     }
     paint();
-    if (!paused && (draw || example || expanded || focus>0 || phase<1)) invalidate();
+    if (!paused && (phase<1 || (preview.inert && (draw || example || expanded || focus>0)))) invalidate();
   }
 
   function resize() {

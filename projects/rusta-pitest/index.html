@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Generated from projects.js by tools/build-projects.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070811">
+  <title>rusta-pitest · Aidin Givtaj</title>
+  <meta name="description" content="Explore how request scheduling affects latency measurements and how rusta-pitest can catch a wrong account in a valid HTTP 200 response.">
+  <meta name="author" content="Aidin Givtaj">
+  <link rel="canonical" href="https://givtaj.github.io/projects/rusta-pitest/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aidin Givtaj">
+  <meta property="og:url" content="https://givtaj.github.io/projects/rusta-pitest/">
+  <meta property="og:title" content="rusta-pitest · Aidin Givtaj">
+  <meta property="og:description" content="Explore how request scheduling affects latency measurements and how rusta-pitest can catch a wrong account in a valid HTTP 200 response.">
+  <meta property="og:image" content="https://givtaj.github.io/assets/social/rusta-pitest.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="rusta-pitest by Aidin Givtaj · API checks and load tests">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="rusta-pitest · Aidin Givtaj">
+  <meta name="twitter:description" content="Explore how request scheduling affects latency measurements and how rusta-pitest can catch a wrong account in a valid HTTP 200 response.">
+  <meta name="twitter:image" content="https://givtaj.github.io/assets/social/rusta-pitest.jpg">
+  <link rel="icon" href="../../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../case.css">
+  <noscript><style>.actions a[href*="#scene/"], header .back { display: none; }</style></noscript>
+  <script defer src="../../case.js"></script>
+</head>
+<body style="--accent: #ffd378">
+  <div class="art" style="background-image: url(../../assets/rusta-pitest-scene.webp)" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="../../index.html" aria-label="Aidin Givtaj home">
+      <img src="../../assets/monogram.svg" alt="" width="54" height="30"><span>Aidin Givtaj</span>
+    </a>
+    <nav aria-label="Project">
+      <a class="back" href="../../index.html#request/rusta-pitest"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Follow a request</a>
+      <button type="button" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-2.5 8-2.6 2.6a5.3 5.3 0 0 1-7.5-7.5L5 9.5M11.5 7l2.6-2.6a5.3 5.3 0 0 1 7.5 7.5L19 14.5"/></svg><span aria-live="polite">Copy link</span></button>
+      <input id="url" aria-label="Copy this page link" value="https://givtaj.github.io/projects/rusta-pitest/" readonly hidden>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="label category">API checks and load tests</p>
+        <h1 id="name">rusta-pitest<span aria-hidden="true">.</span></h1>
+        <p class="summary">Compare two ways to send traffic through a one-second stall, then inspect the responses.</p>
+        <div class="actions">
+          <a class="primary" href="https://rusta-pitest.givtaj.workers.dev/#report">Inspect report <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+          <a href="../../index.html#scene/rusta-pitest/demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> Try simulation</a>
+        </div>
+      </div>
+      <a class="preview" href="https://rusta-pitest.givtaj.workers.dev/#report" aria-label="Open the rusta-pitest demo">
+        <span class="bar" aria-hidden="true"><i></i>rusta-pitest.givtaj.workers.dev<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></span>
+        <img src="../../assets/sites/rusta-pitest.webp" width="1366" height="850" alt="rusta-pitest website preview" fetchpriority="high">
+      </a>
+    </section>
+    <div class="story">
+      <section>
+        <p class="label">Why I built it</p>
+        <h2>What can a load test miss?</h2>
+        <p>A client that waits for each reply sends fewer requests when a server slows down. I built a simulation that lets you switch to a fixed schedule and see how many requests encounter the same stall.</p>
+        <p>I also want to know whether the API returned the right data. In this recorded test with synthetic accounts, the response passed the schema check. Comparing the tenant IDs exposed the error.</p>
+      </section>
+      <section>
+        <h2 class="label">In the demo</h2>
+        <dl>
+          <div><dt>Response</dt><dd>HTTP 200, valid schema</dd></div>
+          <div><dt>Tenant IDs</dt><dd>Expected 101 and 202. Received 303.</dd></div>
+          <div><dt>Verdict</dt><dd>Assertion failed, exit code 1</dd></div>
+        </dl>
+        <p class="takeaway">The status code and schema both looked right. The account-specific check caught the wrong result.</p>
+      </section>
+    </div>
+    <section class="resources">
+      <h2 class="label">Resources</h2>
+      <ul>
+        <li><a href="https://rusta-pitest.givtaj.workers.dev/#simulation">Compare the stall <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://rusta-pitest.givtaj.workers.dev/#install">Run a local check <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/rusta-pitest/blob/v0.1.0-alpha.12/docs/json-reports.md">JSON report format <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/rusta-pitest">Source on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <a class="back" href="../../index.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> All projects</a>
+    <a class="next" style="--accent: #89b6ff" href="../ebpf-tracker/index.html" rel="next">
+      <span class="label">Next project</span>
+      <span>ebpf-tracker <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+    </a>
+  </footer>
+</body>
+</html>

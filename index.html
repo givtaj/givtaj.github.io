@@ -7,10 +7,23 @@
   <meta name="theme-color" content="#070811">
   <meta name="description" content="Aidin Givtaj designs backend systems and APIs for healthcare and worker benefits and builds open-source tools for testing, debugging, and tracing software.">
   <title>Aidin Givtaj · Software Architect</title>
+  <link rel="canonical" href="https://givtaj.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://givtaj.github.io/">
+  <meta property="og:title" content="Aidin Givtaj · Software Architect">
+  <meta property="og:description" content="Follow a note through a software system and explore six tools I built for developers.">
+  <meta property="og:image" content="https://givtaj.github.io/assets/social/index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aidin Givtaj, Software Architect. Six developer tools.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://givtaj.github.io/assets/social/index.jpg">
   <link rel="icon" href="./assets/monogram.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./stack.css">
+  <link rel="stylesheet" href="./story.css">
+  <link rel="stylesheet" href="./archive.css">
+  <script defer src="./projects.js"></script>
   <script defer src="./stack.js"></script>
   <script defer src="./flow-art.js"></script>
   <script defer src="./stream-art.js"></script>
@@ -18,6 +31,8 @@
   <script defer src="./examples.js"></script>
   <script defer src="./diagram.js"></script>
   <script defer src="./tour.js"></script>
+  <script defer src="./request-art.js"></script>
+  <script defer src="./story.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,6 +57,7 @@
       <header class="masthead wrap">
         <a class="brand" href="#home" aria-label="Aidin Givtaj home"><img src="./assets/monogram.svg" alt="" width="58" height="33"></a>
         <nav aria-label="Main">
+          <a href="#request">Story</a>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a class="github" href="https://github.com/givtaj" aria-label="Aidin Givtaj on GitHub">
@@ -54,9 +70,9 @@
         <div class="copy">
           <p class="eyebrow"><span class="beacon"></span><span class="category">Software Architect</span></p>
           <h1 id="name" aria-live="polite" aria-atomic="true"><span class="headline">Aidin Givtaj</span><span aria-hidden="true">.</span></h1>
-          <p class="summary">I build backend systems, APIs, and open&#8209;source tools that help developers see how software works.</p>
+          <p class="summary">I design backend systems and build tools that show what happens between a click and a saved change.</p>
           <div class="actions">
-            <a class="cta" href="#projects"><span>View projects</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="cta" href="#request"><span>Follow a request</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <button type="button" class="try" hidden><svg aria-hidden="true"><use href="#cube"/></svg><span>Explore in 3D</span></button>
           </div>
           <section id="simulation" aria-label="Interactive simulation" hidden>
@@ -70,11 +86,24 @@
               <p id="details" aria-live="polite"></p>
               <div class="progress"><div></div></div>
             </div>
-            <button id="run" type="button"></button>
+            <div class="sim-actions">
+              <button id="run" type="button"></button>
+              <a class="lab-live" href="#request"></a>
+            </div>
           </section>
         </div>
       </div>
 
+      <button type="button" class="view-toggle" aria-expanded="false" aria-controls="product-view" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.3m3 0h.3"/></svg>
+        <span>Preview site</span>
+      </button>
+      <div class="product-view" id="product-view" inert>
+        <a class="product-card">
+          <img width="1366" height="850" alt="">
+          <span>Read case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
       <div class="hint"><p class="event"></p><p>Drag to rotate <span>or use the arrow keys</span></p></div>
       <div class="controls wrap">
         <button type="button" class="project-link" aria-haspopup="dialog" aria-controls="scenes" hidden>
@@ -109,64 +138,127 @@
       </dialog>
     </section>
 
+    <section class="story wrap" id="request" aria-labelledby="request-title">
+      <h2 id="request-title">One request<span>.</span> Six perspectives<span>.</span></h2>
+      <p class="premise">You save a note. The app stores the edit and emails a collaborator. Explore six independent simulations of that save.</p>
+      <noscript><a href="#projects">Explore the six case studies ↓</a></noscript>
+      <div class="walkthrough" hidden>
+        <div class="step-picker" role="group" aria-label="Choose a project"></div>
+        <div class="architecture">
+          <div class="model">
+            <canvas aria-hidden="true"></canvas>
+            <div class="nodes" role="group" aria-label="Select a component"></div>
+          </div>
+          <button type="button" class="guide" title="Watch all six examples">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7.5 5.5v13L18 12Z"/><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+            <span>Play tour</span>
+          </button>
+          <button type="button" class="flow-motion" aria-label="Pause flow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8.5 6v12m7-12v12"/><path class="play" d="M7.5 5.5v13L18 12Z"/></svg>
+          </button>
+        </div>
+        <div class="perspective">
+          <div class="step-head">
+            <div class="eyebrow"><span class="step-number"></span><span class="step-name"></span></div>
+            <div class="step-buttons">
+              <button type="button" aria-label="Previous perspective"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button type="button" aria-label="Next perspective"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <h3 aria-live="polite" aria-atomic="true"></h3>
+          <p class="situation"></p>
+          <div class="scenarios" role="group" aria-label="Compare outcomes">
+            <button type="button"></button><button type="button"></button>
+          </div>
+          <div class="readout" role="status" aria-atomic="true">
+            <strong></strong><p></p>
+          </div>
+          <div class="step-links">
+            <a class="open-demo"><span></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="read-case">Case study <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="projects wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects<span aria-hidden="true">.</span></h2>
-      <div class="features">
-        <article id="daedlo">
-          <a class="preview daedlo-preview" href="https://daedlo.com/demo.html#roots-recording" aria-label="View the Daedlo save-flow demo">
-            <img src="./assets/daedlo.webp" width="1344" height="896" alt="">
-            <img class="save-screen" src="./assets/daedlo-save.png" width="1440" height="900" alt="">
+      <div class="project-grid">
+        <!-- project grid -->
+        <article id="seeruntime" aria-labelledby="seeruntime-title" style="--accent: #83e7fb">
+          <a class="case-study" href="./projects/seeruntime/index.html">
+            <img src="./assets/sites/seeruntime.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
+            <h3 id="seeruntime-title">SeeRunTime</h3>
+            <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <div class="project-title">
-            <h3><a href="https://daedlo.com/">Daedlo</a></h3>
-            <a class="source" href="https://github.com/givtaj/daedlo" aria-label="Daedlo on GitHub">GitHub</a>
+          <p>Step through Rust’s Tokio runtime as an idle worker takes two tasks from a busy worker’s queue.</p>
+          <div class="project-actions">
+            <a href="https://seeruntime.com/#v=1&amp;model=tokio&amp;scenario=stealing&amp;event=steal" aria-label="Open lesson on SeeRunTime">Open lesson <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/seeruntime/demo" aria-label="3D demo of SeeRunTime"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
           </div>
-          <p>Model a user flow in Rust, run it locally with Playwright, and inspect the evidence that an action worked, down to whether a save actually persisted.</p>
         </article>
-        <article id="seeruntime">
-          <a class="lesson-link" href="https://seeruntime.com/#v=1&amp;model=tokio&amp;scenario=stealing&amp;event=steal" aria-label="SeeRunTime — explore work stealing in Rust’s Tokio runtime">
-            <span class="preview runtime-preview">
-              <img src="./assets/tokio-work-stealing.png" width="1138" height="573" alt="">
-            </span>
-            <h3 class="project-title">SeeRunTime</h3>
+        <article id="stoplight" aria-labelledby="stoplight-title" style="--accent: #ff8d8a">
+          <a class="case-study" href="./projects/stoplight/index.html">
+            <img src="./assets/sites/stoplight.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
+            <h3 id="stoplight-title">Stoplight</h3>
+            <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <p>Step through interactive 3D lessons to see how the Node.js event loop handles callbacks or how Rust’s Tokio runtime schedules tasks.</p>
+          <p>Pause a request in Chrome, edit one JSON field and see which title reaches the app.</p>
+          <div class="project-actions">
+            <a href="https://stoplight.givtaj.workers.dev/#demo" aria-label="Try the editor on Stoplight">Try the editor <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/stoplight/demo" aria-label="3D demo of Stoplight"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+          </div>
         </article>
+        <article id="sleepapi" aria-labelledby="sleepapi-title" style="--accent: #ffb083">
+          <a class="case-study" href="./projects/sleepapi/index.html">
+            <img src="./assets/sites/sleepapi.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
+            <h3 id="sleepapi-title">SleepAPI</h3>
+            <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <p>Simulate a provider accepting an email and dropping the reply. Should the worker send it again?</p>
+          <div class="project-actions">
+            <a href="https://sleepapi.givtaj.workers.dev/#demo" aria-label="Try a lost reply on SleepAPI">Try a lost reply <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/sleepapi/demo" aria-label="3D demo of SleepAPI"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+          </div>
+        </article>
+        <article id="rusta-pitest" aria-labelledby="rusta-pitest-title" style="--accent: #ffd378">
+          <a class="case-study" href="./projects/rusta-pitest/index.html">
+            <img src="./assets/sites/rusta-pitest.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
+            <h3 id="rusta-pitest-title">rusta-pitest</h3>
+            <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <p>Compare two ways to send traffic through a one-second stall, then inspect the responses.</p>
+          <div class="project-actions">
+            <a href="https://rusta-pitest.givtaj.workers.dev/#report" aria-label="Inspect report on rusta-pitest">Inspect report <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/rusta-pitest/demo" aria-label="3D demo of rusta-pitest"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+          </div>
+        </article>
+        <article id="ebpf-tracker" aria-labelledby="ebpf-tracker-title" style="--accent: #89b6ff">
+          <a class="case-study" href="./projects/ebpf-tracker/index.html">
+            <img src="./assets/sites/ebpf-tracker.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
+            <h3 id="ebpf-tracker-title">ebpf-tracker</h3>
+            <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <p>Replay two file opens from a Rust service and compare what Linux returned for each path.</p>
+          <div class="project-actions">
+            <a href="https://ebpf-tracker.givtaj.workers.dev/#explorer" aria-label="Explore trace on ebpf-tracker">Explore trace <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/ebpf-tracker/demo" aria-label="3D demo of ebpf-tracker"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+          </div>
+        </article>
+        <article id="daedlo" aria-labelledby="daedlo-title" style="--accent: #7bf0c4">
+          <a class="case-study" href="./projects/daedlo/index.html">
+            <img src="./assets/sites/daedlo.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
+            <h3 id="daedlo-title">Daedlo</h3>
+            <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <p>The app says “Saved.” Reload the page and compare what you see with an independent API read.</p>
+          <div class="project-actions">
+            <a href="https://daedlo.com/demo.html#roots-recording" aria-label="View recording on Daedlo">View recording <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/daedlo/demo" aria-label="3D demo of Daedlo"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+          </div>
+        </article>
+        <!-- /project grid -->
       </div>
-
-      <article class="stoplight-feature" id="stoplight" aria-labelledby="stoplight-title">
-        <div class="stoplight-heading">
-          <h3 id="stoplight-title"><a href="https://github.com/givtaj/stoplight">Stoplight</a></h3>
-          <div class="stoplight-links">
-            <a class="source" href="https://chromewebstore.google.com/detail/stoplight/hmiegichaapkmpplleopipdbpdfafhpk">Add to Chrome</a>
-            <a class="source" href="https://github.com/givtaj/stoplight#try-it-with-a-note">Demo walkthrough</a>
-          </div>
-        </div>
-        <p>Pause an outgoing API request in a Chrome tab, inspect or edit its headers and body, then let it continue.</p>
-        <div class="stoplight-gallery">
-          <a href="./assets/stoplight-edit.png">
-            <img src="./assets/stoplight-edit.png" width="1280" height="800" loading="lazy" alt="Pause and edit API requests. Stoplight shows the JSON body of a paused PATCH request and the Continue Edited button.">
-          </a>
-          <a href="./assets/stoplight-arm.png">
-            <img src="./assets/stoplight-arm.png" width="1280" height="800" loading="lazy" alt="Arm one browser tab. Stoplight shows the target site, the Arm Current Tab button, and an empty request queue.">
-          </a>
-        </div>
-      </article>
-
-      <ul class="tools">
-        <li id="sleepapi">
-          <h3><a href="https://github.com/givtaj/sleepapi">SleepAPI</a></h3>
-          <p>Your worker lost the reply. Would it send the request twice? Give an HTTP client slow responses, dropped connections, or two <code>503</code>s followed by a <code>200</code> to see how its timeouts and retries behave. <a class="source" href="https://sleepapi.givtaj.workers.dev/">Replay the demo</a></p>
-        </li>
-        <li id="rusta-pitest">
-          <h3><a href="https://github.com/givtaj/rusta-pitest">rusta-pitest</a></h3>
-          <p>Check HTTP endpoints from the command line and measure latency and throughput under concurrent load. <a class="source" href="https://rusta-pitest.givtaj.workers.dev/">View sample reports</a></p>
-        </li>
-        <li id="ebpf-tracker">
-          <h3><a href="https://github.com/givtaj/ebpf-tracker">ebpf-tracker</a></h3>
-          <p>Capture Linux system calls from a Rust service running in Docker, then replay the trace to inspect file opens and connection attempts.</p>
-        </li>
-      </ul>
     </section>
 
     <section class="about wrap" id="about" aria-labelledby="about-title">
@@ -174,7 +266,8 @@
       <div>
         <h2 id="about-title">About me<span aria-hidden="true">.</span></h2>
         <p>At <strong>Workers Benefit Fund</strong>, I design backend systems and APIs for healthcare and worker benefits.</p>
-        <p>What happens when a server accepts a request but the reply never arrives? I built <strong>SleepAPI</strong> to reproduce failures like that and see how a client retries. With <strong>Daedlo</strong>, I can check whether a saved change survives a page reload.</p>
+        <p>When I design an API, I ask how we’ll know what happened if a request fails halfway through.</p>
+        <p>That’s why I built <strong>SleepAPI</strong> to reproduce a lost reply after a server accepts a request. With <strong>Daedlo</strong>, I can check whether a saved change survives a page reload.</p>
         <p>In <strong>SeeRunTime</strong>, I turn runtime behavior into interactive lessons. You can follow a callback through the Node.js event loop or watch Rust’s Tokio runtime share tasks between workers.</p>
       </div>
       <div id="technology-map" hidden>

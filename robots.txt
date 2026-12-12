@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://givtaj.github.io/sitemap.xml

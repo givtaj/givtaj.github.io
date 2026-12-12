@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Generated from projects.js by tools/build-projects.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070811">
+  <title>Daedlo · Aidin Givtaj</title>
+  <meta name="description" content="See how Daedlo verifies a browser save. Compare the steps that ran, the entry the app displayed and the record an independent API read found.">
+  <meta name="author" content="Aidin Givtaj">
+  <link rel="canonical" href="https://givtaj.github.io/projects/daedlo/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aidin Givtaj">
+  <meta property="og:url" content="https://givtaj.github.io/projects/daedlo/">
+  <meta property="og:title" content="Daedlo · Aidin Givtaj">
+  <meta property="og:description" content="See how Daedlo verifies a browser save. Compare the steps that ran, the entry the app displayed and the record an independent API read found.">
+  <meta property="og:image" content="https://givtaj.github.io/assets/social/daedlo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daedlo by Aidin Givtaj · Browser testing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daedlo · Aidin Givtaj">
+  <meta name="twitter:description" content="See how Daedlo verifies a browser save. Compare the steps that ran, the entry the app displayed and the record an independent API read found.">
+  <meta name="twitter:image" content="https://givtaj.github.io/assets/social/daedlo.jpg">
+  <link rel="icon" href="../../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../case.css">
+  <noscript><style>.actions a[href*="#scene/"], header .back { display: none; }</style></noscript>
+  <script defer src="../../case.js"></script>
+</head>
+<body style="--accent: #7bf0c4">
+  <div class="art" style="background-image: url(../../assets/daedlo-scene.webp)" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="../../index.html" aria-label="Aidin Givtaj home">
+      <img src="../../assets/monogram.svg" alt="" width="54" height="30"><span>Aidin Givtaj</span>
+    </a>
+    <nav aria-label="Project">
+      <a class="back" href="../../index.html#request/daedlo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Follow a request</a>
+      <button type="button" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-2.5 8-2.6 2.6a5.3 5.3 0 0 1-7.5-7.5L5 9.5M11.5 7l2.6-2.6a5.3 5.3 0 0 1 7.5 7.5L19 14.5"/></svg><span aria-live="polite">Copy link</span></button>
+      <input id="url" aria-label="Copy this page link" value="https://givtaj.github.io/projects/daedlo/" readonly hidden>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="label category">Browser testing</p>
+        <h1 id="name">Daedlo<span aria-hidden="true">.</span></h1>
+        <p class="summary">The app says “Saved.” Reload the page and compare what you see with an independent API read.</p>
+        <div class="actions">
+          <a class="primary" href="https://daedlo.com/demo.html#roots-recording">View recording <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+          <a href="../../index.html#scene/daedlo/demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> Try simulation</a>
+        </div>
+      </div>
+      <a class="preview" href="https://daedlo.com/demo.html#roots-recording" aria-label="Open the Daedlo demo">
+        <span class="bar" aria-hidden="true"><i></i>daedlo.com<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></span>
+        <img src="../../assets/sites/daedlo.webp" width="1366" height="850" alt="Daedlo website preview" fetchpriority="high">
+      </a>
+    </section>
+    <div class="story">
+      <section>
+        <p class="label">Why I built it</p>
+        <h2>Did the change survive a reload?</h2>
+        <p>I built Daedlo to answer three questions about a browser test. Did the steps run? What did the app show? What did it actually store?</p>
+        <p>In a recorded Roots test with synthetic data, I followed a keyboard save from the browser to the Journal. An independent API read found one new row. Reloading brought back the same entry without another write.</p>
+      </section>
+      <section>
+        <h2 class="label">In the demo</h2>
+        <dl>
+          <div><dt>Browser</dt><dd>10 of 10 steps completed</dd></div>
+          <div><dt>App</dt><dd>The Journal displayed the entry.</dd></div>
+          <div><dt>Independent read</dt><dd>1 new row, still there after reload</dd></div>
+        </dl>
+        <p class="takeaway">The same row survived a reload, and the reload caused no additional writes.</p>
+      </section>
+    </div>
+    <section class="resources">
+      <h2 class="label">Resources</h2>
+      <ul>
+        <li><a href="https://daedlo.com/">Try the save press <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://daedlo.com/#run">Run the sample <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://daedlo.com/docs">Documentation <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/daedlo">Source on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <a class="back" href="../../index.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> All projects</a>
+    <a class="next" style="--accent: #83e7fb" href="../seeruntime/index.html" rel="next">
+      <span class="label">Next project</span>
+      <span>SeeRunTime <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+    </a>
+  </footer>
+</body>
+</html>

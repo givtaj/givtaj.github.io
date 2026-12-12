@@ -109,37 +109,8 @@ h1 [aria-hidden], h2 span { color: var(--accent); }
 h2 { font-weight: 530; font-size: clamp(2.6rem, 5.2vw, 5rem); letter-spacing: -.048em; line-height: 1.08; margin-bottom: .85em; }
 h3 { font-weight: 520; font-size: clamp(1.6rem, 2.3vw, 2.25rem); letter-spacing: -.04em; line-height: 1.2; }
 .projects p, .about p { color: var(--muted); line-height: 1.7; text-wrap: pretty; font-size: clamp(1rem, 1.3vw, 1.125rem); }
-#seeruntime, #sleepapi { scroll-margin-top: 40px; }
-.projects a:hover { color: var(--accent); }
-.features, .stoplight-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.25rem, 3.5vw, 3rem); }
-.preview, .stoplight-gallery a { display: block; position: relative; overflow: hidden; border-radius: 14px; }
-.preview { aspect-ratio: 1.95; }
-.preview img { display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity .4s, transform .65s; }
-.daedlo-preview { background: #faecd9; }
-.daedlo-preview > img:first-child { padding: 2%; }
-.preview .save-screen { position: absolute; inset: 0; background: #20332b; opacity: 0; }
-.runtime-preview { background: #101e22; }
-.daedlo-preview:focus-visible .save-screen { opacity: 1; }
-@media (hover: hover) {
-  .daedlo-preview:hover .save-screen { opacity: 1; }
-  .lesson-link:hover img, .stoplight-gallery a:hover img { transform: scale(1.035); }
-}
-.project-title, .stoplight-heading, .stoplight-links, footer, .stack { display: flex; align-items: center; gap: 1.25rem; justify-content: space-between; }
-.project-title { margin: 1.4rem 0 .65rem; }
-.source { font-size: .92rem; color: var(--accent); text-decoration: underline; text-underline-offset: .26em; text-decoration-thickness: 1px; white-space: nowrap; }
-.projects .source:hover { color: white; }
-.stoplight-feature, .tools { margin: clamp(3rem, 5vw, 5.5rem) 0 0; }
-.stoplight-feature, .tools li, .about, footer { border-top: 1px solid var(--line); }
-.stoplight-feature { padding-top: 2.6rem; }
-.stoplight-heading, .stoplight-links { flex-wrap: wrap; row-gap: .6rem; }
-.stoplight-heading { margin-bottom: .7rem; }
-.stoplight-gallery { margin-top: 1.7rem; }
-.stoplight-gallery a { cursor: zoom-in; }
-.stoplight-gallery img { width: 100%; height: auto; display: block; transition: transform .6s; }
-.tools { list-style: none; padding: 0; }
-.tools li { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding: 2rem 0; }
-.tools h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
-.tools h3 a::after { content: ' ↗'; font-size: .7em; color: var(--accent); }
+footer, .stack { display: flex; align-items: center; gap: 1.25rem; justify-content: space-between; }
+.about, footer { border-top: 1px solid var(--line); }
 code, strong { color: var(--text); font-weight: 500; }
 .about { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: center; }
 .portrait { width: min(75%, 240px); height: auto; border-radius: 50%; }
@@ -177,10 +148,7 @@ footer { padding-block: 2rem 3rem; flex-wrap: wrap; }
   .caption { gap: 9px; margin-right: 7px; font-size: .65rem; }
   .rule { width: 22px; }
   .sky { background-image: url(./assets/stoplight-network-mobile.webp); background-position: center 70%; }
-  .features, .stoplight-gallery, .tools li, .about { grid-template-columns: 1fr; }
-  .features { gap: 2.6rem; }
-  .stoplight-gallery { gap: 1rem; }
-  .tools li { gap: .75rem; padding: 1.6rem 0; }
+  .about { grid-template-columns: 1fr; }
   .portrait { width: 120px; }
 }
 @media (max-width: 740px) {
@@ -217,7 +185,7 @@ footer { padding-block: 2rem 3rem; flex-wrap: wrap; }
 .hero[data-scene="rusta-pitest"] h1 { font-size: clamp(3.55rem, 7.15vw, 8rem); }
 .actions { display: flex; align-items: center; gap: clamp(16px,2vw,34px); margin-top: clamp(28px,4.5vh,58px); }
 .actions .cta { margin: 0; }
-.try, #run, .scene-jump, #leave { display: inline-flex; gap: 10px; align-items: center; }
+.try, #run, #leave { display: inline-flex; gap: 10px; align-items: center; }
 .try { font-size: .96rem; font-weight: 500; padding-block: 12px; }
 .try svg { color: var(--accent); }
 .try:hover, #leave:hover { color: var(--accent); }
@@ -239,11 +207,6 @@ footer { padding-block: 2rem 3rem; flex-wrap: wrap; }
 .worlds #share svg { width: 17px; }
 .notice { position: absolute; right: var(--inset); bottom: calc(5svh + 64px); border-radius: 9px; background: #15151f; color: var(--text); font-size: .86rem; padding: 9px 16px; }
 .notice:empty { display: none; }
-.scene-jump { margin-top: 1.05rem; color: var(--tone); font-size: .93rem; font-weight: 520; }
-.scene-jump svg { width: 17px; }
-.projects .scene-jump:hover { color: white; }
-.tools .scene-jump { grid-column: 2; margin-top: -1rem; justify-self: start; }
-
 #scenes { width: min(475px, 92vw); max-height: 90svh; border: 1px solid #ffffff26; background: #10101cf5; padding: 12px; border-radius: 22px; color: var(--text); box-shadow: 0 30px 90px #0008; }
 #scenes::backdrop { background: #040510b0; backdrop-filter: blur(9px); }
 #scenes[open] { animation: show-menu .24s ease-out; }
@@ -326,7 +289,6 @@ footer { padding-block: 2rem 3rem; flex-wrap: wrap; }
   .controls .worlds { gap: 4px; }
   #share { margin-right: -3px; }
   .notice { bottom: 76px; }
-  .tools .scene-jump { grid-column: 1; margin-top: 0; }
   .hero.lab:not(.expanded) { min-height: max(100svh,680px); }
   .hero.lab .intro { padding-top: 0; padding-bottom: 254px; }
   .hero.lab .copy { width: min(100%, 30rem); padding-bottom: 0; }
