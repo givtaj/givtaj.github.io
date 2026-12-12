@@ -1,9 +1,7 @@
-// WebGL network art for three project examples. All data is generated locally.
-(() => {
-  const hero = document.querySelector('.hero');
-  const canvas = document.querySelector('#space');
+// Render only. The tour and its simulations also work without WebGL.
+function createOrbit(canvas) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false });
-  if (!gl) return; // The CSS poster and the rest of the portfolio work independently.
+  if (!gl) return null;
 
   const vertex = `#version 300 es
     out vec2 uv;
@@ -78,6 +76,7 @@
     uniform vec2 size, center, look;
     uniform float time, radius, expanded, mobile, transit;
     uniform int world;
+    uniform vec3 hue;
     vec3 ice, tint;
     vec3 starlight(vec2 p, float seed) {
       vec4 h = textureLod(randomField, (floor(p) + .5) / 256., 0.);
@@ -97,7 +96,9 @@
       vec3 skyColor = texture(sky,coord).rgb;
       if (world == 1) skyColor = skyColor.brg * vec3(1.,.84,.85);
       if (world == 2) skyColor = skyColor.gbr * vec3(.79,.8,1.4);
-      vec2 field = q*(1.-.26*transit) - look*.008 + vec2(time*.001, 0.);
+
+      if (world > 2) skyColor = skyColor.b*(hue*.91+.035) + skyColor.r*.19;
+      vec2 field = q*(1.-.38*transit) - look*.008 + vec2(time*.001, 0.);
       return .55*skyColor + .5*starlight(field*14.,0.);
     }
 
@@ -130,9 +131,24 @@
         color = core(color, (p+vec2(.71,.44))/.61);
         color = core(color, (p-vec2(.71,.44))/.61);
       }
+
+      if (world > 2) {
+        float glow = exp(-dot(p,p)*.8);
+        color += hue * glow * .16;
+      }
       float fade = mix(smoothstep(.3,.55,uv.x), smoothstep(.41,.65,1.-uv.y), mobile);
       color *= mix(.48+.52*fade,1.,expanded);
-      color *= 1.-.76*transit;
+      // Perspective streaks stretching away from the camera between scenes.
+      if (transit > 0.) {
+        vec2 ray = (uv - vec2(.5,.5))*size/size.y;
+        float d = length(ray);
+        float sector = (atan(ray.y,ray.x)+3.14159)*81.4873;
+        vec4 seed = textureLod(randomField,(vec2(floor(sector),11.)+.5)/256.,0.);
+        float trail = exp(-abs(fract(sector)-.5)*22.) * pow(seed.x,6.);
+        trail *= exp(-sq((d-.77*seed.y-transit*.17)/(.04+.19*transit)));
+        color *= 1.-.64*transit;
+        color += mix(hue,vec3(.88,.9,1.),transit)*transit*(trail + .06*exp(-d*4.));
+      }
       color *= .67 + .33*smoothstep(.0,.17,uv.y);
       color += grain(gl_FragCoord.xy) * .013;
       pixel = vec4(color,1.);
@@ -148,6 +164,7 @@
     uniform vec2 size, center;
     uniform float radius, turn, tilt, roll, time, expanded, mobile, transit, eventTime, scale;
     uniform int world;
+    uniform float control;
     uniform bool points;
     out vec3 energy;
     out float pointSize;
@@ -158,10 +175,18 @@
       vec3 blue = vec3(.28,.11,1.), warm = vec3(.87,.64,1.);
       if (world == 1) { blue = vec3(1.,.15,.036); warm = vec3(1.,.74,.34); }
       if (world == 2) { blue = vec3(.016,.44,1.); warm = vec3(.43,.98,1.); }
+      if (world == 3) { blue = vec3(.018,.58,.34); warm = vec3(.44,1.,.79); }
+      if (world == 4) { blue = vec3(1.,.028,.085); warm = vec3(1.,.49,.33); }
+      if (world == 5) { blue = vec3(1.,.38,.012); warm = vec3(1.,.94,.39); }
+      if (world == 6) { blue = vec3(.04,.18,1.); warm = vec3(.32,.75,1.); }
       vec3 color = mix(blue,warm,pow(.5+.5*sin(power*31.+t*9.),2.));
       float intensity = power;
       float diameter = 1.5 + 2.8*power;
-      if (id < 2.) {
+      if (world == 3 || world == 6) {
+        ${flowArt.vertex}
+      } else if (world == 4 || world == 5) {
+        ${streamArt.vertex}
+      } else if (id < 2.) {
         // A rotating network, with light traveling along raised connections.
         p.xz = rot(turn)*p.xz;
         p.yz = rot(tilt)*p.yz;
@@ -178,20 +203,22 @@
         }
         if (world == 2) p = .61*p + vec3(vec2(.71,.44)*sign(id+.5),0.);
       } else if (world == 0) {
-        // Stoplight holds the outgoing POST half-way across the bundle.
-        float progress = .5*smoothstep(0.,.29,eventTime) + .5*smoothstep(.63,.94,eventTime);
+        // A message passes from client to API, queue and worker.
+        float progress = .125+.75*eventTime;
         float dist = t-progress;
         float signal = exp(-abs(dist)*23.);
         p.yz = rot(turn*.75 + t*3. + .8*tilt)*p.yz;
         p.xy = rot(roll)*p.xy;
         intensity *= (1.32+signal*2.5)*smoothstep(0.,.18,t)*smoothstep(0.,.18,1.-t);
         color = mix(color,vec3(1.,.92,1.),signal);
-        if (id == 3.) {
-          p = vec3((progress-.5)*3.8,0.,0.);
+        if (id >= 3.) {
+          float at = (data.y-1.)/3.;
+          float lane = id == 3. ? progress : .125+.75*at;
+          p = vec3((lane-.5)*3.8,0.,0.);
           p.xy = rot(roll)*p.xy;
-          diameter = 84.;
-          intensity = 2.5;
-          color = eventTime < .63 ? vec3(1.,.48,.21) : vec3(.33,1.,.72);
+          diameter = (id==3.? 75. : 34.)*clamp(.004*radius/scale,.55,1.3);
+          intensity = id==3.? 2.5 : .98;
+          color = id==3.? vec3(1.,.58,.29) : vec3(.57,.4,1.);
         }
       } else if (world == 1) {
         // Three loops follow the 503, 503, 200 retry sequence.
@@ -331,6 +358,7 @@
         }, i%9 ? 0 : .19);
       }
       dots.push(0,0,0,3,1,0);
+      for(let i=1;i<=4;i++) dots.push(0,0,0,4,i,0);
     } else if (sceneIndex === 1) {
       for (let lane=0;lane<3;lane++) {
         for (let i=0;i<53;i++) {
@@ -343,7 +371,7 @@
           }, i%6 ? 0 : .29);
         }
       }
-    } else {
+    } else if (sceneIndex===2) {
       network(-1);
       network(0);
       for (let i=0;i<54;i++) {
@@ -351,6 +379,9 @@
         path(112,2,.06+random()*.29,() => [0,offset,z]);
       }
       for (let i=0;i<4;i++) dots.push(0,0,0,3+i,1,0);
+    } else {
+      const art = sceneIndex===3 || sceneIndex===6 ? flowArt : streamArt;
+      art.build(sceneIndex, {lines, dots, path, random, signed, mix, unit});
     }
     function upload(data, mode) {
       const vao = gl.createVertexArray();
@@ -410,12 +441,13 @@
       return seed >>> 24;
     });
     texture(0, 256, 256, random, gl.REPEAT);
-    const dust = texture(1, 2560, 1280, null, gl.CLAMP_TO_EDGE);
+    const width = Math.min(2560,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+    const dust = texture(1, width, width/2, null, gl.CLAMP_TO_EDGE);
     const backgroundPass = program(background);
     const target = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, target);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dust, 0);
-    gl.viewport(0, 0, 2560, 1280);
+    gl.viewport(0, 0, width, width/2);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteFramebuffer(target);
@@ -434,111 +466,24 @@
     meshes = [];
   }
 
-  // Keep the HTML introduction as the first slide and the no-WebGL fallback.
-  const copy = hero.querySelector('.copy');
-  const category = copy.querySelector('.category');
-  const headline = copy.querySelector('.headline');
-  const summary = copy.querySelector('.summary');
-  const action = copy.querySelector('.cta');
-  const actionText = action.querySelector('span');
-  const worlds = [
-    { name: 'Stoplight', feature: 'Request interception', href: '#stoplight',
-      intro: {
-        category: category.textContent, heading: headline.textContent, summary: summary.textContent,
-        action: actionText.textContent, url: action.getAttribute('href')
-      },
-      stages: [[.29,'Browser sends POST /api/notes'],[.63,'Stoplight holds the request for editing'],[1,'Edited request continues to the API']],
-      accent: '#c4afff', angle: .39, tilt: .255, radius: 1 },
-    { name: 'SleepAPI', feature: 'HTTP retries', href: '#sleepapi',
-      intro: {
-        category: 'HTTP client testing',
-        summary: 'Make an API return two 503s, then a 200. See how your HTTP client handles retries.',
-        action: 'View retry example',
-        url: 'https://github.com/givtaj/sleepapi#also-included-generic-retry-sequences-and-delays'
-      },
-      stages: [[1/3,'First attempt · 503 Service Unavailable'],[2/3,'First retry · 503 Service Unavailable'],[1,'Second retry · 200 OK']],
-      accent: '#ffb083', angle: -.24, tilt: .48, radius: 1.16 },
-    { name: 'SeeRunTime', feature: 'Tokio work stealing', href: '#seeruntime',
-      intro: {
-        category: 'Interactive runtime lessons',
-        summary: 'Step through Rust’s Tokio runtime as an idle worker takes two tasks from a busy worker’s queue.',
-        action: 'Explore the lesson',
-        url: document.querySelector('#seeruntime .lesson-link').href
-      },
-      stages: [[.37,'Worker A has four queued tasks'],[.73,'Worker B takes two tasks from A'],[1,'Each worker now has two queued tasks']],
-      accent: '#83e7fb', angle: -.32, tilt: .42, radius: .92 }
-  ];
-  const narrow = matchMedia('(max-width: 740px), (max-aspect-ratio: 4/5)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const motion = document.querySelector('#motion');
-  const expand = document.querySelector('#expand');
-  const controls = document.querySelector('.worlds');
-  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-  let current = 0, pending = 0, phase = 1, direction = 1;
-  let paused = reduced.matches, visible = true, request = 0, previous = 0, time = 0;
-  let x = 0, y = 0, mx = 0, my = 0, yaw = 0, pitch = 0, spin = 0, drag = null;
-  let expanded = false, focus = 0, eventTime = .35;
-  const message = document.querySelector('.event');
-  const project = document.querySelector('.project-link');
-
-  function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2700000/(w*h)));
-    canvas.width = Math.round(w * ratio);
-    canvas.height = Math.round(h * ratio);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    invalidate();
-  }
-
-  function label() {
-    const world = worlds[current];
-    hero.style.setProperty('--accent', world.accent);
-    controls.querySelector('.count').textContent = String(current+1).padStart(2,'0');
-    category.textContent = world.intro.category;
-    headline.textContent = world.intro.heading ?? world.name;
-    summary.textContent = world.intro.summary;
-    actionText.textContent = world.intro.action;
-    action.href = world.intro.url;
-    project.href = world.href;
-    project.querySelector('.world').textContent = world.name;
-    project.querySelector('.feature').textContent = world.feature;
-  }
-
-  function paint() {
-    const w = canvas.width, h = canvas.height, mobile = narrow.matches;
-    const world = worlds[current];
-    const zoom = focus*focus*(3-2*focus);
-    const travel = phase < .5 ? -phase*2 : (1-phase)*2;
-    const flight = travel * Math.abs(travel) * direction;
-    const initial = mobile ? Math.min(w*.326, h*.168) : Math.min(w*.18, h*.307);
-    const full = mobile ? Math.min(w*.366, h*.274) : Math.min(w*.245,h*.315);
-    const radius = (initial + (full-initial)*zoom)*world.radius;
-    const cx = w*(.5 + (mobile ? .01 : .233)*(1-zoom)) + radius*(flight*5.8 + x*.035);
-    const cy = h*(.51 - (mobile ? .215 : .005)*(1-zoom)) + radius*(y*.04 + .021*Math.sin(time*.49));
-    const stage = world.stages.find(([end]) => eventTime < end)[1];
-    if (message.textContent !== stage) message.textContent = stage;
-
-    const values = {
-      radius: radius*(1-.38*Math.abs(flight)), time, expanded:zoom, mobile:Number(mobile),
-      transit: Math.abs(flight), eventTime, scale:w/canvas.clientWidth,
-      turn: time*.115 + yaw,
-      tilt: clamp(world.tilt + .085*Math.sin(time*.31) + y*.08 + pitch, .06, .82),
-      roll: world.angle + .04*Math.sin(time*.24) + x*.05 + .19*Math.sin(yaw) + flight*.32
-    };
+  init();
+  return function draw(index, hue, center, look, values) {
+    gl.viewport(0,0,canvas.width,canvas.height);
     for (const { p, locations:u } of passes) {
       gl.useProgram(p);
-      gl.uniform2f(u.size,w,h);
-      gl.uniform2f(u.center,cx,cy);
-      if (u.look) gl.uniform2f(u.look,x,y);
-      gl.uniform1i(u.world,current);
+      gl.uniform2f(u.size,canvas.width,canvas.height);
+      gl.uniform2fv(u.center,center);
+      if (u.look) gl.uniform2fv(u.look,look);
+      if (u.hue) gl.uniform3fv(u.hue,hue);
+      gl.uniform1i(u.world,index);
       for (const key in values) if (u[key]) gl.uniform1f(u[key],values[key]);
       if (!u.points) {
         gl.drawArrays(gl.TRIANGLES,0,3);
       } else {
-        meshes[current] ??= mesh(current);
+        meshes[index] ??= mesh(index);
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE,gl.ONE);
-        for (const draw of meshes[current]) {
+        for (const draw of meshes[index]) {
           gl.bindVertexArray(draw.vao);
           gl.uniform1i(u.points,Number(draw.mode===gl.POINTS));
           gl.drawArrays(draw.mode,0,draw.count);
@@ -547,129 +492,5 @@
         gl.disable(gl.BLEND);
       }
     }
-  }
-
-  function invalidate() {
-    if (passes && !request && visible && !document.hidden && !gl.isContextLost()) request = requestAnimationFrame(frame);
-  }
-
-  function frame(now) {
-    request = 0;
-    const dt = Math.min((now-previous)/1000,.065);
-    previous = now;
-    if (!paused) {
-      time += dt;
-      eventTime = (eventTime + dt/9) % 1;
-      const ease = 1-Math.exp(-dt*3.6);
-      x += (mx-x)*ease;
-      y += (my-y)*ease;
-      if (!drag) {
-        yaw += spin*dt;
-        spin *= Math.exp(-dt*3.6);
-      }
-    }
-    focus = paused ? Number(expanded) : clamp(focus + dt*(expanded ? 1.15 : -1.15),0,1);
-    if (phase < 1) {
-      phase = paused ? 1 : Math.min(1,phase+dt/1.1);
-      // Use the scene clock so rapid clicks and paused transitions stay in sync.
-      copy.style.opacity = Math.min(1, Math.abs(phase - .5) * 4);
-      if (phase >= .5 && pending !== current) {
-        current = pending;
-        eventTime = .03;
-        yaw = pitch = spin = 0;
-        label();
-      }
-    }
-    paint();
-    if (!paused) invalidate();
-  }
-
-  function switchScene(step) {
-    pending = (pending+step+worlds.length) % worlds.length;
-    direction = step;
-    phase = 0;
-    invalidate();
-  }
-
-  function setPaused(state) {
-    paused = state;
-    motion.classList.toggle('paused',paused);
-    motion.title = paused ? 'Play animation' : 'Pause animation';
-    motion.setAttribute('aria-label',motion.title);
-    invalidate();
-  }
-
-  function setExpanded(state) {
-    expanded = state;
-    hero.classList.toggle('expanded',state);
-    expand.title = state ? 'Exit scene view' : 'Expand scene';
-    expand.setAttribute('aria-label',expand.title);
-    if (state) hero.scrollIntoView({ block: 'center', behavior: 'instant' });
-    invalidate();
-  }
-
-  expand.addEventListener('click', () => setExpanded(!expanded));
-  document.addEventListener('keydown', e => {
-    if (!expanded || e.altKey || e.ctrlKey || e.metaKey) return;
-    switch (e.key) {
-      case 'Escape': setExpanded(false); return;
-      case 'ArrowLeft': yaw -= .12; break;
-      case 'ArrowRight': yaw += .12; break;
-      case 'ArrowUp': pitch = Math.max(-.16, pitch-.024); break;
-      case 'ArrowDown': pitch = Math.min(.33, pitch+.024); break;
-      default: return;
-    }
-    e.preventDefault();
-    invalidate();
-  });
-
-  canvas.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    canvas.setPointerCapture(e.pointerId);
-    spin = 0;
-    drag = e;
-  });
-  hero.addEventListener('pointermove', e => {
-    if (drag && drag.pointerId === e.pointerId) {
-      const dx = (e.clientX-drag.clientX)*.009;
-      spin = clamp(1000*dx/Math.max(8,e.timeStamp-drag.timeStamp),-5,5);
-      yaw += dx;
-      pitch = clamp(pitch + (e.clientY-drag.clientY)*.003,-.16,.33);
-      drag = e;
-      invalidate();
-    } else if (e.pointerType === 'mouse') {
-      mx = 2*e.clientX/canvas.clientWidth - 1;
-      my = 1-2*(e.clientY-hero.getBoundingClientRect().top)/canvas.clientHeight;
-    }
-  });
-  canvas.addEventListener('lostpointercapture', () => { drag = null; });
-  hero.addEventListener('pointerleave', () => { mx = my = 0; });
-  document.querySelector('#next').addEventListener('click', () => switchScene(1));
-  document.querySelector('#prev').addEventListener('click', () => switchScene(-1));
-  motion.addEventListener('click', () => setPaused(!paused));
-  reduced.addEventListener('change', () => setPaused(reduced.matches));
-  document.addEventListener('visibilitychange',invalidate);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (!visible && expanded) setExpanded(false);
-    invalidate();
-  }).observe(hero);
-  new ResizeObserver(resize).observe(hero);
-
-  function start() {
-    init();
-    resize();
-    label();
-    setPaused(paused);
-    hero.classList.add('live');
-    project.hidden = controls.hidden = false;
-  }
-  canvas.addEventListener('webglcontextlost', e => {
-    e.preventDefault();
-    setExpanded(false);
-    hero.classList.remove('live');
-    project.hidden = controls.hidden = true;
-  });
-  canvas.addEventListener('webglcontextrestored',start);
-  start();
-})();
+  };
+}

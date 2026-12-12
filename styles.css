@@ -83,7 +83,6 @@ h1 [aria-hidden], h2 span { color: var(--accent); }
 .project-link svg:first-child { color: var(--accent); width: 21px; height: 21px; }
 .project-link .feature { color: #bcbbce; border-left: 1px solid #ffffff47; padding-left: 16px; margin-left: 4px; font-size: .85rem; }
 .project-link:hover, .project-link:hover .feature { color: var(--accent); }
-.project-link .down { transform: rotate(90deg); width: 15px; }
 .worlds { gap: 10px; margin-left: auto; }
 .caption { gap: 15px; margin-right: 17px; font-size: .73rem; font-variant-numeric: tabular-nums; letter-spacing: .17em; }
 .count { color: var(--accent); }
@@ -189,7 +188,7 @@ footer { padding-block: 2rem 3rem; flex-wrap: wrap; }
   .project-link { gap: 8px; font-size: .85rem; }
 }
 @media (max-width: 370px) {
-  .project-link .down, .project-link svg:first-child { display: none; }
+  .project-link svg:first-child { display: none; }
   .worlds { gap: 2px; }
   .stack { gap: 4px; }
 }
@@ -211,4 +210,153 @@ footer { padding-block: 2rem 3rem; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The interactive tour */
+.hero[data-scene="ebpf-tracker"] h1,
+.hero[data-scene="rusta-pitest"] h1 { font-size: clamp(3.55rem, 7.15vw, 8rem); }
+.actions { display: flex; align-items: center; gap: clamp(16px,2vw,34px); margin-top: clamp(28px,4.5vh,58px); }
+.actions .cta { margin: 0; }
+.try, #run, .scene-jump, #leave { display: inline-flex; gap: 10px; align-items: center; }
+.try { font-size: .96rem; font-weight: 500; padding-block: 12px; }
+.try svg { color: var(--accent); }
+.try:hover, #leave:hover { color: var(--accent); }
+.hero:not([data-scene="overview"]) .try, #run {
+  background: var(--accent);
+  border-radius: 40px;
+  padding: 16px 24px;
+  color: #080a14;
+  font-weight: 610;
+  font-size: .96rem;
+}
+.hero:not([data-scene="overview"]) .try:hover, #run:hover { background: white; transform: translateY(-2px); }
+.hero:not([data-scene="overview"]) .try svg { color: inherit; }
+.actions .cta[href^="https:"] { background: none; color: var(--text); padding: 12px 0; font-weight: 480; gap: 9px; }
+.actions .cta[href^="https:"]:hover { color: var(--accent); }
+.actions .cta[href^="https:"] svg { width: 1.1em; }
+#share { border-color: transparent; background: none; margin-right: -6px; }
+#share:hover { background: #ffffff19; }
+.worlds #share svg { width: 17px; }
+.notice { position: absolute; right: var(--inset); bottom: calc(5svh + 64px); border-radius: 9px; background: #15151f; color: var(--text); font-size: .86rem; padding: 9px 16px; }
+.notice:empty { display: none; }
+.scene-jump { margin-top: 1.05rem; color: var(--tone); font-size: .93rem; font-weight: 520; }
+.scene-jump svg { width: 17px; }
+.projects .scene-jump:hover { color: white; }
+.tools .scene-jump { grid-column: 2; margin-top: -1rem; justify-self: start; }
+
+#scenes { width: min(475px, 92vw); max-height: 90svh; border: 1px solid #ffffff26; background: #10101cf5; padding: 12px; border-radius: 22px; color: var(--text); box-shadow: 0 30px 90px #0008; }
+#scenes::backdrop { background: #040510b0; backdrop-filter: blur(9px); }
+#scenes[open] { animation: show-menu .24s ease-out; }
+@keyframes show-menu { from { opacity: 0; transform: translateY(12px); } }
+.menu-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 14px 14px; }
+.menu-head h2 { font-size: 1.5rem; margin: 0; letter-spacing: -.03em; }
+.menu-head button { border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; background: #ffffff0b; }
+.scene-list a { position: relative; display: flex; align-items: center; gap: 14px; padding: 15px 14px; border-radius: 12px; outline-offset: -2px; }
+.scene-list strong { font-weight: 540; }
+.scene-list span { color: var(--tone); font-size: .76rem; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+.scene-list small { margin-left: auto; color: var(--muted); font-size: .8rem; }
+.scene-list a[aria-current="true"] { background: color-mix(in srgb,var(--tone) 12%,transparent); }
+.scene-list a:hover, .menu-head button:hover { background: #ffffff14; }
+
+/* Diagrams are anchored to the model. The same overlay remains usable in SVG alone. */
+.diagram, .connections, .markers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.connections { stroke: #ecebff9e; stroke-width: 1; }
+.connections circle { fill: white; stroke: var(--accent); stroke-width: 2; }
+.connections .route { stroke: #ffffff45; stroke-dasharray: 2 6; }
+.connections .lit { stroke: var(--accent); }
+.markers span { position: absolute; top: 0; left: 0; white-space: nowrap; padding: 4px 10px; font-size: .78rem; font-weight: 530; border-radius: 6px; line-height: 1.35; background: #080b19e8; border: 1px solid #ffffff42; color: white; }
+.markers .lit { color: #070811; border-color: var(--accent); background: var(--accent); box-shadow: 0 0 18px color-mix(in srgb,var(--accent) 30%,transparent); }
+.schematic:is(.lab,.expanded) .sky { background: radial-gradient(circle at 73% 50%,color-mix(in srgb,var(--accent) 25%,var(--bg)),var(--bg) 43%); }
+.schematic .connections .route { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 6; }
+.schematic .connections circle { r: 5px; filter: drop-shadow(0 0 8px var(--accent)); }
+.schematic:is(.lab,.expanded) #space { cursor: grab; visibility: visible; opacity: 0; }
+.schematic:not(.lab,.expanded) #motion { display: none; }
+.schematic:not(.lab,.expanded,[data-scene="overview"]) .sky { background: #04050a; }
+.schematic:not(.lab,.expanded,[data-scene="overview"]) .sky::before {
+  content: "";
+  position: absolute;
+  left: 73%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(57vw,100svh);
+  aspect-ratio: 1;
+  background: var(--poster) center / cover;
+  mask-image: radial-gradient(circle, black 54%, transparent 71%);
+}
+
+/* The lab keeps the model visible as the example runs. */
+.hero.lab .summary, .hero.lab .actions, .lab .eyebrow { display: none; }
+.hero.lab .copy { width: min(38vw,460px); }
+.hero.lab h1 { font-size: clamp(2.6rem,4.5vw,5.25rem); margin-block: 0 .32em; }
+.sim-header { display: flex; justify-content: space-between; align-items: center; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.sim-header > span { font-size: .67rem; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); }
+#leave { font-size: .92rem; color: var(--text); gap: 7px; }
+#leave svg { transform: rotate(180deg); width: 1.1em; }
+.dial, .note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: .95rem; }
+#inputs:not(:empty) { margin-top: 22px; }
+.dial strong { font-variant-numeric: tabular-nums; color: var(--accent); }
+.dial input { width: 100%; margin: 0; height: 20px; accent-color: var(--accent); cursor: pointer; }
+.note input { flex: 1; min-width: 0; font: inherit; color: var(--text); border-radius: 8px; border: 1px solid var(--accent); padding: 9px 12px; background: #0f101a; }
+.note input:disabled { border-color: var(--line); color: var(--muted); }
+.choices { display: flex; border-radius: 10px; background: #ffffff09; border: 1px solid var(--line); padding: 3px; }
+.choices button { flex: 1; padding: 9px 4px; font-size: .9rem; border-radius: 7px; font-weight: 490; }
+.choices button[aria-pressed=true] { color: var(--accent); background: color-mix(in srgb,var(--accent) 13%,transparent); }
+.choices button:hover { background: #ffffff0e; }
+.result { margin-block: 22px 24px; overflow-wrap: anywhere; }
+#status { font-size: clamp(1.05rem,1.4vw,1.28rem); font-weight: 530; letter-spacing: -.018em; }
+#details { color: var(--muted); font-size: .95rem; margin-top: 5px; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
+.progress { background: #ffffff1c; height: 2px; margin-top: 18px; }
+.progress div { background: var(--accent); height: 100%; transform-origin: left center; transform: scaleX(0); }
+#run { padding: 13px 22px; }
+#run[aria-disabled=true] { opacity: .8; cursor: wait; }
+@media (max-width: 1030px) {
+  .actions { gap: 18px; }
+  .hero:not([data-scene="overview"]) .try, .actions .cta { padding: 13px 18px; }
+  .actions .cta, .try, .hero:not([data-scene="overview"]) .try { font-size: .875rem; gap: 8px; }
+}
+@media (max-width: 880px) {
+  .project-link .feature { display: none; }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .hero[data-scene="rusta-pitest"] h1, .hero[data-scene="ebpf-tracker"] h1 { font-size: min(14.4vw,9.3svh); }
+  .actions { margin-top: 22px; gap: 18px; }
+  .actions .cta, .try, .hero:not([data-scene="overview"]) .try { font-size: .85rem; gap: 7px; }
+  .hero:not([data-scene="overview"]) .try, .actions .cta { padding: 13px 16px; }
+  .project-link { min-height: 42px; }
+  .controls .worlds { gap: 4px; }
+  #share { margin-right: -3px; }
+  .notice { bottom: 76px; }
+  .tools .scene-jump { grid-column: 1; margin-top: 0; }
+  .hero.lab:not(.expanded) { min-height: max(100svh,680px); }
+  .hero.lab .intro { padding-top: 0; padding-bottom: 254px; }
+  .hero.lab .copy { width: min(100%, 30rem); padding-bottom: 0; }
+  .hero.lab h1 { font-size: clamp(2.15rem, 9.5vw, 3rem); margin-bottom: .23em; }
+  .sim-header { padding-bottom: 9px; }
+  .sim-header > span { font-size: .59rem; }
+  #leave { font-size: .84rem; }
+  #inputs:not(:empty), .result { margin-top: 12px; }
+  .dial, .note { font-size: .875rem; gap: 7px; }
+  .note input { font-size: 1rem; }
+  .choices button { font-size: .8rem; padding: 7px 2px; }
+  .result { margin-bottom: 14px; }
+  #status { font-size: 1rem; }
+  #details { font-size: .85rem; line-height: 1.4; margin-top: 2px; }
+  .progress { margin-top: 10px; }
+  #run { padding: 10px 19px; font-size: .85rem; }
+  .markers span { font-size: .68rem; padding: 3px 6px; }
+  .schematic:is(.lab,.expanded) .sky { background: radial-gradient(circle at 51% 70%,color-mix(in srgb,var(--accent) 23%,var(--bg)),var(--bg) 40%); }
+  .schematic:not(.lab,.expanded,[data-scene="overview"]) .sky::before { width: min(110vw,53svh); left: 50%; top: 70%; }
+}
+@media (max-width: 390px) {
+  .actions { gap: 14px; }
+  .actions .cta, .try, .hero:not([data-scene="overview"]) .try { font-size: .8rem; }
+  .project-link svg:first-child { width: 17px; }
+  .controls .worlds { gap: 2px; }
+}
+@media (max-width: 365px) {
+  .hero:not([data-scene="overview"]) .try svg { display: none; }
+  .actions { gap: 12px; margin-top: 15px; }
+  .hero:not([data-scene="overview"]) .try, .actions .cta { padding: 11px 12px; }
+  .scene-list a { gap: 9px; padding-inline: 8px; }
+  .scene-list small { font-size: .69rem; }
 }

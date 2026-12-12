@@ -10,19 +10,35 @@
   <link rel="icon" href="./assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./stack.css">
+  <script defer src="./stack.js"></script>
+  <script defer src="./flow-art.js"></script>
+  <script defer src="./stream-art.js"></script>
   <script defer src="./orbit.js"></script>
+  <script defer src="./examples.js"></script>
+  <script defer src="./diagram.js"></script>
+  <script defer src="./tour.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2.5 8-2.6 2.6a5.3 5.3 0 0 1-7.5-7.5L5 9.5M11.5 7l2.6-2.6a5.3 5.3 0 0 1 7.5 7.5L19 14.5"/></symbol>
     <symbol id="github" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.13c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04a4.46 4.46 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.12c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
     </symbol>
   </svg>
   <main>
     <section class="hero" id="home" aria-labelledby="name">
-      <div class="sky" aria-hidden="true"><canvas id="space"></canvas></div>
+      <div class="sky" aria-hidden="true">
+        <canvas id="space"></canvas>
+        <div class="diagram" hidden>
+          <svg class="connections"></svg>
+          <div class="markers"></div>
+        </div>
+      </div>
       <header class="masthead wrap">
         <a class="brand" href="#home" aria-label="Aidin Givtaj home"><img src="./assets/monogram.svg" alt="" width="58" height="33"></a>
         <nav aria-label="Main">
@@ -39,26 +55,42 @@
           <p class="eyebrow"><span class="beacon"></span><span class="category">Software Architect</span></p>
           <h1 id="name" aria-live="polite" aria-atomic="true"><span class="headline">Aidin Givtaj</span><span aria-hidden="true">.</span></h1>
           <p class="summary">I build backend systems, APIs, and open&#8209;source tools that help developers see how software works.</p>
-          <a class="cta" href="#projects"><span>View projects</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="actions">
+            <a class="cta" href="#projects"><span>View projects</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button type="button" class="try" hidden><svg aria-hidden="true"><use href="#cube"/></svg><span>Explore in 3D</span></button>
+          </div>
+          <section id="simulation" aria-label="Interactive simulation" hidden>
+            <div class="sim-header">
+              <button id="leave" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg>Overview</button>
+              <span>Simulation</span>
+            </div>
+            <div id="inputs"></div>
+            <div class="result">
+              <p id="status" role="status"></p>
+              <p id="details" aria-live="polite"></p>
+              <div class="progress"><div></div></div>
+            </div>
+            <button id="run" type="button"></button>
+          </section>
         </div>
       </div>
 
       <div class="hint"><p class="event"></p><p>Drag to rotate <span>or use the arrow keys</span></p></div>
       <div class="controls wrap">
-        <a class="project-link" href="#stoplight" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8v8m2-9 10 5-10 5"/><circle cx="5" cy="5" r="2.7"/><circle cx="5" cy="19" r="2.7"/><circle cx="19" cy="12" r="2.7"/></svg>
-          <span class="world">Stoplight</span><span class="feature">Request interception</span>
-          <svg class="down" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+        <button type="button" class="project-link" aria-haspopup="dialog" aria-controls="scenes" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          Scenes <span class="feature">Distributed systems</span>
+        </button>
         <div class="worlds" role="group" aria-label="3D scenes" hidden>
           <div class="caption">
-            <span class="count">01</span><span class="rule"></span><span>03</span>
+            <span class="count">01</span><span class="rule"></span><span>07</span>
           </div>
           <button type="button" id="prev" aria-label="Previous scene" title="Previous scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <button type="button" id="motion" aria-label="Pause animation" title="Pause animation">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8.5 6v12m7-12v12"/><path class="play" d="M7.5 5.5v13L18 12Z"/></svg>
           </button>
           <button type="button" id="next" aria-label="Next scene" title="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" id="share" aria-label="Copy scene link" title="Copy scene link"><svg aria-hidden="true"><use href="#link"/></svg></button>
           <button type="button" id="expand" aria-label="Expand scene" title="Expand scene">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path class="open" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
@@ -67,12 +99,20 @@
           </button>
         </div>
       </div>
+      <span class="notice" role="status"></span>
+      <dialog id="scenes" aria-labelledby="scenes-title">
+        <div class="menu-head">
+          <h2 id="scenes-title">Scenes</h2>
+          <button type="button" aria-label="Close scenes"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+        </div>
+        <div class="scene-list"></div>
+      </dialog>
     </section>
 
     <section class="projects wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects<span aria-hidden="true">.</span></h2>
       <div class="features">
-        <article>
+        <article id="daedlo">
           <a class="preview daedlo-preview" href="https://daedlo.com/demo.html#roots-recording" aria-label="View the Daedlo save-flow demo">
             <img src="./assets/daedlo.webp" width="1344" height="896" alt="">
             <img class="save-screen" src="./assets/daedlo-save.png" width="1440" height="900" alt="">
@@ -118,11 +158,11 @@
           <h3><a href="https://github.com/givtaj/sleepapi">SleepAPI</a></h3>
           <p>Your worker lost the reply. Would it send the request twice? Give an HTTP client slow responses, dropped connections, or two <code>503</code>s followed by a <code>200</code> to see how its timeouts and retries behave. <a class="source" href="https://sleepapi.givtaj.workers.dev/">Replay the demo</a></p>
         </li>
-        <li>
+        <li id="rusta-pitest">
           <h3><a href="https://github.com/givtaj/rusta-pitest">rusta-pitest</a></h3>
           <p>Check HTTP endpoints from the command line and measure latency and throughput under concurrent load. <a class="source" href="https://rusta-pitest.givtaj.workers.dev/">View sample reports</a></p>
         </li>
-        <li>
+        <li id="ebpf-tracker">
           <h3><a href="https://github.com/givtaj/ebpf-tracker">ebpf-tracker</a></h3>
           <p>Capture Linux system calls from a Rust service running in Docker, then replay the trace to inspect file opens and connection attempts.</p>
         </li>
@@ -133,8 +173,20 @@
       <img class="portrait" src="./assets/aidin.jpg" width="320" height="320" alt="Aidin Givtaj" loading="lazy">
       <div>
         <h2 id="about-title">About me<span aria-hidden="true">.</span></h2>
-        <p>I design backend systems and APIs for healthcare and worker benefits at <strong>Workers Benefit Fund</strong>.</p>
-        <p>Outside work, I build open-source tools for testing APIs, debugging browser requests, and tracing services at runtime. I also make interactive lessons that let developers step through a system and see what happens under the hood.</p>
+        <p>At <strong>Workers Benefit Fund</strong>, I design backend systems and APIs for healthcare and worker benefits.</p>
+        <p>What happens when a server accepts a request but the reply never arrives? I built <strong>SleepAPI</strong> to reproduce failures like that and see how a client retries. With <strong>Daedlo</strong>, I can check whether a saved change survives a page reload.</p>
+        <p>In <strong>SeeRunTime</strong>, I turn runtime behavior into interactive lessons. You can follow a callback through the Node.js event loop or watch Rust’s Tokio runtime share tasks between workers.</p>
+      </div>
+      <div id="technology-map" hidden>
+        <div class="technology-header">
+          <h3 id="technology-title">Technologies</h3>
+          <p>Choose a technology to explore its projects.</p>
+        </div>
+        <div class="technology-picker" role="radiogroup" aria-labelledby="technology-title"></div>
+        <div class="technology-info">
+          <p aria-live="polite" aria-atomic="true"></p>
+          <div class="technology-links"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -142,6 +194,7 @@
   <footer class="wrap">
       <div class="stack">
         <img src="./assets/technologies.svg" width="554" height="48" alt="Rust, TypeScript, Node.js, Docker, PostgreSQL, Kubernetes, MongoDB, GraphQL, Redis, and RabbitMQ">
+        <span class="clients-label" hidden>SleepAPI clients</span>
         <a href="https://crates.io/crates/sleepapi" aria-label="SleepAPI client on crates.io"><img src="./assets/crates-io.svg" width="48" height="48" alt="crates.io"></a>
         <a href="https://www.npmjs.com/package/@sleepapi/client" aria-label="SleepAPI client on npm"><img src="./assets/npm.svg" width="48" height="48" alt="npm"></a>
       </div>

@@ -1,0 +1,80 @@
+#technology-map {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.technology-header, .technology-info, .technology-links, .technology-links a {
+  display: flex;
+  align-items: center;
+}
+.technology-header, .technology-info { justify-content: space-between; gap: 1.5rem; }
+.technology-header p { font-size: .92rem; }
+.technology-picker {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  margin: 1.75rem 0 1.5rem;
+  background: linear-gradient(var(--line), var(--line)) bottom / 100% 1px no-repeat;
+}
+.technology-picker label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  padding: 1.2rem 0;
+  font-size: clamp(.78rem, 1.2vw, .94rem);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s;
+}
+.technology-picker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.technology-picker span {
+  width: clamp(36px, 3.2vw, 46px);
+  aspect-ratio: 1;
+  background: url(./assets/technologies.svg) no-repeat;
+  background-size: auto 100%;
+  opacity: .76;
+  transition: opacity .2s, transform .2s;
+}
+.technology-picker label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.technology-picker label:has(:checked) {
+  background: linear-gradient(transparent, #bba8ff14);
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--text);
+}
+.technology-picker label:is(:hover, :has(:focus-visible)) { color: var(--text); }
+.technology-picker label:hover span, .technology-picker :checked + span {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.technology-info { align-items: flex-start; }
+.technology-info p { max-width: 63ch; font-size: 1rem; color: var(--text); }
+.technology-links { flex-wrap: wrap; flex-shrink: 0; gap: .5rem 1.25rem; }
+.technology-links a { gap: .4rem; color: var(--accent); font-size: .93rem; min-height: 1.7rem; }
+.technology-links a:hover { color: var(--text); }
+.technology-links a span { transition: transform .2s; }
+.technology-links a:hover span { transform: translateY(-2px); }
+.clients-label { margin-right: .55rem; font-size: .94rem; color: var(--muted); }
+
+@media (max-width: 1040px) {
+  .technology-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .technology-picker label { padding: .9rem 0; }
+  .technology-info { flex-direction: column; gap: .8rem; }
+  .technology-info p { max-width: 100%; }
+}
+@media (max-width: 620px) {
+  .technology-header { flex-direction: column; align-items: flex-start; gap: .45rem; }
+  .technology-picker { margin: 1rem 0 1.25rem; }
+  .technology-picker label { font-size: clamp(.59rem, 2.8vw, .82rem); gap: .5rem; letter-spacing: -.025em; }
+  .technology-picker span { width: clamp(28px, 8vw, 36px); }
+  .technology-links { gap: 0 1rem; }
+  .technology-links a { min-height: 2.5rem; }
+}
