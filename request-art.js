@@ -219,20 +219,33 @@ function createRequestArt(T, model, catalog) {
       }
       for (let k=0;k<5;k++) block(obj,base,.044,.024,.68,k*.115-.23,1.033,0);
     } else if (i===4) {
-      const file = group(obj,0,0,0);
-      file.rotation.y = -.23;
-      block(file,shell,1.38,.92,.11,0,.51,-.28,.04);
-      block(file,shell,.58,.23,.11,-.385,.99,-.28,.034);
-      block(file,shade,1.34,.16,.66,0,.105,0,.07);
-      const page = group(file,0,.12,0);
-      device.page = page;
-      block(page,white,1.13,1.05,.045,0,.553,0);
-      for (let line=0;line<4;line++) block(page,shade,line===0 ? .52 : .81,.044,.02,line===0?-.143:0,.94-line*.12,.028);
-      const flap = group(file,0,.42,.35);
-      flap.rotation.x=.25;
-      block(flap,shell,1.38,.74,.12,0,0,0,.035);
-      block(flap,accent,1.34,.068,.107,0,.379,0,.031);
-      block(flap,white,.445,.1,.028,-.324,.16,.061);
+      // The scope shows one pulse per observed socket write.
+      const stand = group(obj);
+      stand.rotation.y = -.43;
+      block(stand,steel,1.3,.14,.67,0,.08,0,.07);
+      const scope = group(stand,0,.62,0);
+      scope.rotation.x = -.3;
+      block(scope,shell,1.48,.65,.95,0,0,0,.094).rotation.x = pi/2;
+      block(scope,shade,1.41,.054,.88,0,0,.33,.079).rotation.x = pi/2;
+      for (const y of [-.19,.15]) {
+        disk(scope,steel,.108,.095,.559,y,.389).rotation.x = pi/2;
+        disk(scope,white,.077,.016,.559,y,.441).rotation.x = pi/2;
+      }
+      const screen = group(scope,-.114,0,.365);
+      block(screen,ink,1.1,.035,.76,0,0,0,.05).rotation.x = pi/2;
+      for (let k=-2;k<=2;k++) {
+        block(screen,shade,.012,.69,.006,k*.18,0,.021);
+        block(screen,shade,1.03,.012,.006,0,k*.135,.021);
+      }
+      block(screen,accent,1.02,.04,.012,0,-.146,.028);
+      for (const x of [-.237,.237]) {
+        const spike = group(screen,x,-.146,.043);
+        for (const side of [-1,1]) {
+          block(spike,white,.052,.437,.015,side*.063,.196,0).rotation.z = side*.31;
+        }
+        halo(spike,color,.63,.95,0,.31,.02);
+        if (x>0) device.second = spike;
+      }
     } else {
       for (let row=0;row<3;row++) {
         const plate = group(obj,0,.197+row*.347,0);
@@ -310,9 +323,9 @@ function createRequestArt(T, model, catalog) {
     devices[1].indicator.color.set(changed(1)?'#78ffb8':projects[1].accent);
     devices[2].second.visible=!changed(2);
     lamps.forEach((lamp,i) => {lamp.material.opacity=active===3 ? .6+.4*Math.sin(time*(variant?12:3)+i):.32;});
-    devices[4].page.visible=!changed(4);
+    devices[4].second.visible=active!==4 || changed(4);
     devices[5].check.visible=!changed(5);
-    devices[5].indicator.color.set(changed(5)?'#ff767f':projects[5].accent);
+    devices[5].indicator.color.set(changed(5)?'#ffc65c':projects[5].accent);
     links.forEach(({from,to,strip,packet,glow},i) => {
       const on=active===to || active===from;
       strip.color.copy(on?palette[active]:palette[to]).multiplyScalar(on ? .68 : .13);

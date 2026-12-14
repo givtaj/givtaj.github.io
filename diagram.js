@@ -8,10 +8,10 @@ function createDiagram() {
     ['Client','API','Queue','Worker'],
     ['First try','Retry 1','Retry 2'],
     ['Worker A','Worker B'],
-    ['Edit','Save','Reload','Verify'],
+    ['Save','Lost reply','Retry','Read API'],
     ['Browser','Stoplight','API'],
     ['Clients','API 1','API 2','API 3','API 4'],
-    ['api','worker','logger']
+    ['Node.js','First write','Retry']
   ];
   const rotate = (x,y,a) => [x*Math.cos(a)-y*Math.sin(a), x*Math.sin(a)+y*Math.cos(a)];
   function anchors(i, {control,turn,tilt,roll}) {

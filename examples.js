@@ -1,6 +1,6 @@
 // The controls drive the illustration and its captions from the same clock.
 // No network traffic, shell commands or stored form data are involved.
-function createExample(scene, invalidate) {
+function createExample(scene, invalidate, capture) {
   const inputs = document.querySelector('#inputs');
   const status = document.querySelector('#status');
   const details = document.querySelector('#details');
@@ -9,11 +9,10 @@ function createExample(scene, invalidate) {
   details.setAttribute('aria-live','polite');
   let elapsed = 0, running = false, held = false, delivered = false;
   let control = 0, title = 'Red light';
-  const traces = [
-    ['api', 410, ['execve · api', 'openat · settings.toml', 'connect · fd 5']],
-    ['worker', 421, ['execve · worker', 'connect · fd 3', 'write · 128 bytes']],
-    ['logger', 436, ['execve · logger', 'openat · events.log', 'write · 64 bytes']]
-  ];
+  // Replay these four events slowly, keeping the original offsets on screen.
+  const calls = capture?.slice(1).map(record => ({
+    ...record, offset: record.timestamp_unix_ms - capture[0].timestamp_unix_ms
+  }));
 
   function change(value) {
     control = value;
@@ -63,7 +62,7 @@ function createExample(scene, invalidate) {
   let note;
   switch (scene) {
     case 1: slider('Response delay',100,1500,100,600,' ms'); break;
-    case 3: options('Storage behavior',['Keep changes','Discard changes']); break;
+    case 3: options('API response after reload',['Matching read','Missing note']); break;
     case 4: {
       const field = document.createElement('label');
       field.className = 'note';
@@ -75,11 +74,11 @@ function createExample(scene, invalidate) {
       break;
     }
     case 5: slider('Concurrent clients',1,64,1,16,''); break;
-    case 6: options('Process',traces.map(row=>row[0])); break;
+    case 6: options('Trace segment',['Both','First try','Retry']); break;
   }
 
   // SleepAPI uses a fixed synthetic client with 200 ms and 400 ms retry waits.
-  const duration = () => [4.5, (3*control+600)/1000, 1.6, 4, 1.25, 10, 4.5][scene];
+  const duration = () => [4.5, (3*control+600)/1000, 1.6, 5, 1.25, 10, control ? 3 : 6][scene];
   function play(instant) {
     if (scene===4 && running) return;
     // The load counter changes ten times per second. Announce its final value only.
@@ -158,12 +157,14 @@ function createExample(scene, invalidate) {
         break;
       case 3: {
         active = Math.min(3,Math.floor(progress*4));
-        const values = ['Change the name','Click Save','Reload the page','Check the stored name'];
-        message = !elapsed ? 'Will the change survive a reload?' : done ?
-          (control ? 'Failed · change lost' : 'Passed · change persisted') : values[active];
-        info = done ? 'Expected “River” · Found “'+(control?'Lake':'River')+'”' :
-          ['Edit “Lake” to “River”.','The interface reports “Saved”.','Read the persisted value again.','Compare the result with “River”.'][active];
-        button = elapsed ? 'Run again' : 'Run flow';
+        const values = ['Save the check-in','Reply lost','Retry the same save','Reload and read the API'];
+        message = !elapsed ? 'Will the retry create a duplicate?' : done ?
+          (control ? 'Unknown · missing note' : 'Verified · one check-in') : values[active];
+        info = done ? (control ? 'The API copy lacks the note. The stored note is intact.' :
+          'Two requests, one matching record, no writes on reload.') :
+          ['Good · “Took the long way home.”','The server saved it. Roots never got the reply.',
+           'Both requests carry the same ID.','Compare the ID, date, feeling and note.'][active];
+        button = elapsed ? 'Replay save' : 'Run check-in';
         break;
       }
       case 4:
@@ -187,12 +188,20 @@ function createExample(scene, invalidate) {
         break;
       }
       case 6: {
-        const [name,pid,calls] = traces[control];
-        const i = Math.min(2,Math.floor(progress*3));
-        active = control;
-        message = name+' · PID '+pid;
-        info = !elapsed ? calls.map(call=>call.split(' ')[0]).join(' → ') : (i+1)+'/3 · '+calls[i];
-        button = elapsed ? 'Replay trace' : 'Trace process';
+        const count = control ? 2 : 4;
+        const i = (control===2 ? 2 : 0) + Math.min(count-1,Math.floor(progress*count));
+        const call = calls[i];
+        const isWrite = call.kind==='write';
+        active = isWrite ? (i<2 ? 1 : 2) : 0;
+        eventTime = done ? 1 : progress*count % 1;
+        message = !elapsed ? 'Node.js · PID '+call.pid : '+'+call.offset+' ms · '+call.kind+'(fd '+call.fd+')';
+        info = !elapsed ? (control ? 'Connect and write to '+call.address : 'A lost reply to POST /notify triggers a retry.') :
+          isWrite ? 'Linux accepted '+call.return_value+' bytes.' : call.address+' · EINPROGRESS';
+        if (done && !control) {
+          message = 'Two writes · '+(calls[3].offset-calls[1].offset)+' ms apart';
+          info = 'Linux accepted '+call.return_value+' bytes twice. Delivery is unknown.';
+        }
+        button = elapsed ? 'Replay trace' : 'Play trace';
         break;
       }
     }
@@ -201,7 +210,7 @@ function createExample(scene, invalidate) {
     write(status,message);
     write(details,info);
     bar.style.transform = 'scaleX('+progress+')';
-    return {eventTime:Math.min(.99999,eventTime),control,active,message};
+    return {eventTime:Math.min(.99999,eventTime),control:scene===6 ? active : control,active,message};
   }
   return {play,tick,sample};
 }

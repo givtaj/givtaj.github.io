@@ -20,8 +20,8 @@
     },
     {
       name: 'Docker',
-      description: 'Docker runs SleepAPI locally and provides a Linux environment where ebpf-tracker can record a service’s system calls.',
-      projects: ['SleepAPI', 'ebpf-tracker']
+      description: 'Docker runs SleepAPI locally and provides a Linux environment where eBPF Tracker can record a service’s system calls.',
+      projects: ['SleepAPI', 'eBPF Tracker']
     },
     {
       name: 'PostgreSQL',
@@ -74,7 +74,7 @@
   function select({name, description: text, projects = ['SeeRunTime'], lesson}) {
     description.textContent = text;
     links.replaceChildren(...projects.map(project =>
-      link(project, '#scene/' + project.toLowerCase())
+      link(project, '#scene/' + project.toLowerCase().replaceAll(' ', '-'))
     ));
     if (lesson) {
       const [model, scenario] = lesson;

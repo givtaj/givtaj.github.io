@@ -1,5 +1,5 @@
 (() => {
-  // Each pair is an independent example. No scenario touches a real endpoint.
+  // Each project illustrates the save independently. No scenario calls an endpoint.
   const steps = {
     seeruntime: {
       part:'Worker',
@@ -35,22 +35,21 @@
       demo:['Compare the stall','https://rusta-pitest.givtaj.workers.dev/#simulation']
     },
     'ebpf-tracker': {
-      part:'Files',
-      context:'The worker needs an email template. Compare two file opens by the same Linux process, PID 42.',
+      part:'Trace',
+      context:'The notification API retries after a lost reply. Compare the writes from Node.js on file descriptor 23.',
       cases:[
-        ['Control file', 'File descriptor 3', 'Linux opened file-open-control.txt for the worker.'],
-        ['Missing file', '−2 · ENOENT', 'Linux couldn’t find fixture-missing-input.txt at the requested path.']
+        ['First write', '+399 ms · 179 bytes', 'Linux accepted the bytes. The trace has no delivery receipt.'],
+        ['Retry', '+405 ms · 179 bytes', 'The second write came 6 ms later. We still need a receipt to confirm delivery.']
       ]
     },
     daedlo: {
       part:'Storage',
       firstInTour:1,
-      context:'You rename “Lake” to “River”. The app says “Saved” either way. Check again after a reload.',
+      context:'The save reply never arrives. You retry with the same request ID. Compare two versions of the API response after reload.',
       cases:[
-        ['Keep change', '“River” survived', 'The independent read matches the edit. The page shows the same value after reload.'],
-        ['Lose change', '“Lake” came back', 'The original name is still stored. The save confirmation was misleading.']
-      ],
-      demo:['Test the save','https://daedlo.com/']
+        ['Matching read', 'Verified · one record', 'The independent read matches the original entry. Reloading caused no extra writes.'],
+        ['Missing note', 'Unknown · missing note', 'We removed the note from a copy of the response. The stored note is intact.']
+      ]
     }
   };
 

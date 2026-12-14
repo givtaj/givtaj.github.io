@@ -143,7 +143,7 @@
 
     <section class="story wrap" id="request" aria-labelledby="request-title">
       <h2 id="request-title">One request<span>.</span> Six perspectives<span>.</span></h2>
-      <p class="premise">You save a note. The app stores the edit and emails a collaborator. Explore six independent simulations of that save.</p>
+      <p class="premise">You save a note. The app stores the edit and emails a collaborator. Explore that save from six points of view.</p>
       <noscript><a href="#projects">Explore the six case studies ↓</a></noscript>
       <div class="walkthrough" hidden>
         <div class="step-picker" role="group" aria-label="Choose a project"></div>
@@ -246,15 +246,15 @@
         <article id="ebpf-tracker" aria-labelledby="ebpf-tracker-title" style="--accent: #89b6ff">
           <a class="case-study" href="./projects/ebpf-tracker/index.html">
             <img src="./assets/sites/ebpf-tracker.webp" width="1366" height="850" loading="lazy" decoding="async" alt="">
-            <h3 id="ebpf-tracker-title">ebpf-tracker</h3>
+            <h3 id="ebpf-tracker-title">eBPF Tracker</h3>
             <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <p>Replay two file opens from a Rust service and compare what Linux returned for each path.</p>
+          <p>Watch a Node.js API retry a notification. Linux records two 179-byte writes, 6 ms apart.</p>
           <div class="project-actions">
-            <a href="https://ebpf-tracker.givtaj.workers.dev/" aria-label="ebpf-tracker website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
-            <a href="https://ebpf-tracker.givtaj.workers.dev/#explorer" aria-label="Explore trace on ebpf-tracker">Explore trace <svg aria-hidden="true"><use href="#external"/></svg></a>
-            <a class="scene-jump" href="#scene/ebpf-tracker/demo" aria-label="3D demo of ebpf-tracker"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
-            <a href="https://github.com/givtaj/ebpf-tracker" aria-label="ebpf-tracker source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+            <a href="https://ebpf-tracker.givtaj.workers.dev/" aria-label="eBPF Tracker website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://ebpf-tracker.givtaj.workers.dev/#explorer" aria-label="Open explorer on eBPF Tracker">Open explorer <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="scene-jump" href="#scene/ebpf-tracker/demo" aria-label="3D demo of eBPF Tracker"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
+            <a href="https://github.com/givtaj/ebpf-tracker" aria-label="eBPF Tracker source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
         </article>
         <article id="daedlo" aria-labelledby="daedlo-title" style="--accent: #7bf0c4">
@@ -263,10 +263,10 @@
             <h3 id="daedlo-title">Daedlo</h3>
             <span>Case study <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <p>The app says “Saved.” Reload the page and compare what you see with an independent API read.</p>
+          <p>Retry a Roots check-in after a lost reply. Reload the page and see how many records the app saved.</p>
           <div class="project-actions">
             <a href="https://daedlo.com/" aria-label="Daedlo website">Website <svg aria-hidden="true"><use href="#external"/></svg></a>
-            <a href="https://daedlo.com/demo.html#roots-recording" aria-label="View recording on Daedlo">View recording <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://daedlo.com/checkin" aria-label="Replay check-in on Daedlo">Replay check-in <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="scene-jump" href="#scene/daedlo/demo" aria-label="3D demo of Daedlo"><svg aria-hidden="true"><use href="#cube"/></svg> 3D demo</a>
             <a href="https://github.com/givtaj/daedlo" aria-label="Daedlo source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </div>
@@ -281,7 +281,7 @@
         <h2 id="about-title">About me<span aria-hidden="true">.</span></h2>
         <p>At <strong>Workers Benefit Fund</strong>, I design backend systems and APIs for healthcare and worker benefits.</p>
         <p>When I design an API, I ask how we’ll know what happened if a request fails halfway through.</p>
-        <p>That’s why I built <strong>SleepAPI</strong> to reproduce a lost reply after a server accepts a request. With <strong>Daedlo</strong>, I can check whether a saved change survives a page reload.</p>
+        <p>I built <strong>SleepAPI</strong> to reproduce a lost reply. With <strong>eBPF Tracker</strong>, I can trace the retry down to the Linux system calls. With <strong>Daedlo</strong>, I can check what the app saved.</p>
         <p>In <strong>SeeRunTime</strong>, I turn runtime behavior into interactive lessons. You can follow a callback through the Node.js event loop or watch Rust’s Tokio runtime share tasks between workers.</p>
       </div>
       <div id="technology-map" hidden>

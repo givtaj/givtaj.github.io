@@ -1,21 +1,21 @@
 // Project coordinates are in scene radii. The label anchors and the render mesh
-// share the same node positions, including the two possible save outcomes.
+// share the same node positions, including the two possible read outcomes.
 const flowArt = (() => {
   const { PI, sin, cos } = Math;
   const tau = 2 * PI;
-  const edit = [-.07, -.84, .16], save = [.04, -.25, -.18];
+  const save = [-.07, -.84, .16], lostReply = [.04, -.25, -.18];
   const branches = [
-    [edit, save, [-.56, .26, .12], [-.65, .82, -.12]],
-    [edit, save, [.55, .24, -.1], [.68, .76, .2]]
+    [save, lostReply, [-.56, .26, .12], [-.65, .82, -.12]],
+    [save, lostReply, [.55, .24, -.1], [.68, .76, .2]]
   ];
   const polar = (a, r, z) => [sin(a) * r, cos(a) * r, z];
-  const processes = [0, 1, 2].map(i => polar(i * tau / 3, .56, .17));
+  const hubs = [0, 1, 2].map(i => polar(i * tau / 3, .56, .17));
 
   function anchors(sceneIndex, control, turn, tilt, roll) {
     // Same tumble and perspective as the vertex shader. Keep the two branches
     // distinct even when the viewer turns the diagram sideways.
     const yaw = .54 * sin(turn), pitch = tilt - .11;
-    const positions = sceneIndex === 3 ? branches[control] : processes;
+    const positions = sceneIndex === 3 ? branches[control] : hubs;
     return positions.map(([x, y, z]) => {
       const u = cos(yaw) * x - sin(yaw) * z;
       const d = sin(yaw) * x + cos(yaw) * z;
@@ -77,16 +77,16 @@ const flowArt = (() => {
     }
 
     if (sceneIndex === 3) {
-      // Edit and save are common to both paths. After reload, either the new
-      // value or the old value becomes the evidence at the end of the run.
-      node(edit, shared, 0, .85);
-      node(save, shared, 1/3, 1.1);
-      cable(edit, save, shared, 0, 1/3, .13, -.085, 52);
-      branches.forEach(([, , reload, verify], branch) => {
+      // Both paths start with a save and a lost reply. After retrying,
+      // the independent read either matches or lacks the original note.
+      node(save, shared, 0, .85);
+      node(lostReply, shared, 1/3, 1.1);
+      cable(save, lostReply, shared, 0, 1/3, .13, -.085, 52);
+      branches.forEach(([, , retry, verify], branch) => {
         const s = branch === 0 ? -1 : 1;
-        cable(save, reload, branch, 1/3, 2/3, .125, s*.104, 40);
-        cable(reload, verify, branch, 2/3, 1, .108, -s*.098, 39);
-        node(reload, branch, 2/3, .85);
+        cable(lostReply, retry, branch, 1/3, 2/3, .125, s*.104, 40);
+        cable(retry, verify, branch, 2/3, 1, .108, -s*.098, 39);
+        node(retry, branch, 2/3, .85);
         node(verify, branch, 1, 1.15);
 
         // Sparse branching filaments behind the primary route fan into a
@@ -94,7 +94,7 @@ const flowArt = (() => {
         for (let j=0; j<18; j++) {
           const u = (j+random())/18;
           const tip = [s*(.12+u*.99), 1.04-.86*u*u+signed()*.1, .48*signed()];
-          const start = j%3 ? reload : save;
+          const start = j%3 ? retry : lostReply;
           const fork = add(mix(start,tip,.6), [.11*signed(),.1*signed(),.2*signed()]);
           const stage = j%3 ? 2/3 : 1/3;
           cable(start, fork, branch, stage, .8, .048, s*.07, 6);
@@ -111,24 +111,21 @@ const flowArt = (() => {
       for (let i=0;i<27;i++) {
         const r = .11+i*.021;
         path(90,49,.06+.2*random(),t =>
-          add(edit,[r*cos(t*tau), r*.13*sin(t*tau)-r*.14, r*sin(t*tau)]));
+          add(save,[r*cos(t*tau), r*.13*sin(t*tau)-r*.14, r*sin(t*tau)]));
       }
     } else {
-      // Syscalls radiate from a shared kernel via three process hubs. Each
-      // selected process has three distinct event endpoints on the rim.
-      // Offset the shared-hop material ids so all three calls can reuse the
-      // same vertices between kernel and process.
-      const kernel = [0,0,-.16], firstHop = 50;
-      node(kernel, firstHop+shared, 0, 1.18);
-      processes.forEach((hub, branch) => {
+      // A single wave travels out from the kernel for each call.
+      const kernel = [0,0,-.16];
+      node(kernel, shared, 0, 1.18);
+      hubs.forEach((hub, branch) => {
         const a = branch*tau/3;
-        node(hub, firstHop+branch, .34, .96);
-        cable(kernel, hub, firstHop+branch, 0, .34, .095, .05, 32);
+        node(hub, branch, .34, .96);
+        cable(kernel, hub, branch, 0, .34, .095, .05, 32);
         for (let i=0; i<3; i++) {
           const direction = a+(i-1)*.52;
           const terminal = polar(direction,.99, -.14);
-          cable(hub,terminal,branch,(i+.34)/3,(i+.9)/3,.06,(1-i)*.077,20);
-          node(terminal,branch,(i+.9)/3,.65);
+          cable(hub,terminal,branch,.34,.9,.06,(1-i)*.077,20);
+          node(terminal,branch,.9,.65);
         }
         // Raised concentric tracks, finely graduated on the outer edge.
         for (let k=0;k<34;k++) {
@@ -157,16 +154,12 @@ const flowArt = (() => {
   }
 
   const vertex = `
-    float kind = floor(mod(id,50.) / 10.);
+    float kind = floor(id / 10.);
     float branch = mod(id,10.);
     bool sharedNode = branch == 9.;
     bool selectedPath = sharedNode || abs(branch-control)<.5;
     float currentTime = world == 3 ? clamp((eventTime-.125)*4./3.,0.,1.) : eventTime;
     float delta = currentTime-t;
-    // Each new syscall starts at the kernel and shares the same first hop.
-    if (id >= 50.) {
-      delta = fract(min(.99999,eventTime)*3.)-t;
-    }
     float front = exp(-abs(delta)*29.);
     float lit = smoothstep(-.02,.08,delta);
     float shimmer = .5+.5*cos(time*2.7 + power*83. + t*31.);
@@ -193,7 +186,7 @@ const flowArt = (() => {
     }
     intensity *= visibility*(.93+.37*p.z);
     if (world == 3 && control > .5 && branch == 1.) {
-      color = mix(color, vec3(1.,.12,.08), smoothstep(.63,.9,t)*.94);
+      color = mix(color, vec3(1.,.57,.09), smoothstep(.63,.9,t)*.94);
     }
     if (selectedPath && kind < 4.) color = mix(color,vec3(.86,1.,1.),front*.27);
   `;

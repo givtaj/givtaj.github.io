@@ -27,6 +27,27 @@ const icons = {
 };
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`;
 
+function evidence(project) {
+  if (!project.capture) return `<h2 class="label">In the demo</h2>
+        <dl>
+          ${project.evidence.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("\n          ")}
+        </dl>`;
+
+  const [session, ...events] = project.capture;
+  const first = events[0];
+  const rows = events.map(event => {
+    const time = event.timestamp_unix_ms - session.timestamp_unix_ms;
+    const result = event.errno === 115 ? "EINPROGRESS" : `${event.return_value} bytes`;
+    return `<details>
+          <summary><span>+${time} ms</span> <code>${escape(event.kind)}</code> <strong>${result}</strong></summary>
+          <pre><code>${escape(JSON.stringify(event, null, 2))}</code></pre>
+        </details>`;
+  });
+  return `<h2 class="label">Test capture · ${escape(first.comm)} · PID ${first.pid} · fd ${first.fd}</h2>
+        <p>Times start at capture. Open a call to see its JSON.</p>
+        ${rows.join("\n        ")}`;
+}
+
 function page(project, next) {
   const { slug, accent, resources, repo } = project;
   const name = escape(project.name);
@@ -85,7 +106,7 @@ function page(project, next) {
         <p class="summary">${escape(project.summary)}</p>
         <div class="actions">
           <a class="primary" href="${live}">${escape(project.action)} ${icon("external")}</a>
-          <a href="../../index.html#scene/${slug}/demo">${icon("cube")} Try simulation</a>
+          <a href="../../index.html#scene/${slug}/demo">${icon("cube")} ${project.capture ? 'Replay in 3D' : 'Try simulation'}</a>
         </div>
       </div>
       <a class="preview" href="${escape(project.website)}" aria-label="Visit the ${name} website">
@@ -99,11 +120,8 @@ function page(project, next) {
         <h2>${escape(project.question)}</h2>
         ${project.paragraphs.map(text => `<p>${escape(text)}</p>`).join("\n        ")}
       </section>
-      <section>
-        <h2 class="label">In the demo</h2>
-        <dl>
-          ${project.evidence.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("\n          ")}
-        </dl>
+      <section${project.capture ? ' id="trace"' : ''}>
+        ${evidence(project)}
         <p class="takeaway">${escape(project.takeaway)}</p>
       </section>
     </div>

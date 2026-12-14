@@ -6,22 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070811">
-  <title>ebpf-tracker · Aidin Givtaj</title>
-  <meta name="description" content="Follow a synthetic Axum worker trace in ebpf-tracker. Compare a successful Linux file open with an ENOENT result and inspect the original JSON.">
+  <title>eBPF Tracker · Aidin Givtaj</title>
+  <meta name="description" content="Inspect four Linux system calls from a Node.js retry in eBPF Tracker. Two writes succeeded 6 ms apart. Did the email arrive?">
   <meta name="author" content="Aidin Givtaj">
   <link rel="canonical" href="https://givtaj.github.io/projects/ebpf-tracker/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aidin Givtaj">
   <meta property="og:url" content="https://givtaj.github.io/projects/ebpf-tracker/">
-  <meta property="og:title" content="ebpf-tracker · Aidin Givtaj">
-  <meta property="og:description" content="Follow a synthetic Axum worker trace in ebpf-tracker. Compare a successful Linux file open with an ENOENT result and inspect the original JSON.">
+  <meta property="og:title" content="eBPF Tracker · Aidin Givtaj">
+  <meta property="og:description" content="Inspect four Linux system calls from a Node.js retry in eBPF Tracker. Two writes succeeded 6 ms apart. Did the email arrive?">
   <meta property="og:image" content="https://givtaj.github.io/assets/social/ebpf-tracker.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ebpf-tracker by Aidin Givtaj · Linux system calls">
+  <meta property="og:image:alt" content="eBPF Tracker by Aidin Givtaj · Linux system calls">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ebpf-tracker · Aidin Givtaj">
-  <meta name="twitter:description" content="Follow a synthetic Axum worker trace in ebpf-tracker. Compare a successful Linux file open with an ENOENT result and inspect the original JSON.">
+  <meta name="twitter:title" content="eBPF Tracker · Aidin Givtaj">
+  <meta name="twitter:description" content="Inspect four Linux system calls from a Node.js retry in eBPF Tracker. Two writes succeeded 6 ms apart. Did the email arrive?">
   <meta name="twitter:image" content="https://givtaj.github.io/assets/social/ebpf-tracker.jpg">
   <link rel="icon" href="../../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../case.css">
@@ -44,41 +44,93 @@
     <section class="hero" aria-labelledby="name">
       <div>
         <p class="label category">Linux system calls</p>
-        <h1 id="name">ebpf-tracker<span aria-hidden="true">.</span></h1>
-        <p class="summary">Replay two file opens from a Rust service and compare what Linux returned for each path.</p>
+        <h1 id="name">eBPF Tracker<span aria-hidden="true">.</span></h1>
+        <p class="summary">Watch a Node.js API retry a notification. Linux records two 179-byte writes, 6 ms apart.</p>
         <div class="actions">
-          <a class="primary" href="https://ebpf-tracker.givtaj.workers.dev/#explorer">Explore trace <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
-          <a href="../../index.html#scene/ebpf-tracker/demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> Try simulation</a>
+          <a class="primary" href="https://ebpf-tracker.givtaj.workers.dev/#explorer">Open explorer <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+          <a href="../../index.html#scene/ebpf-tracker/demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg> Replay in 3D</a>
         </div>
       </div>
-      <a class="preview" href="https://ebpf-tracker.givtaj.workers.dev/" aria-label="Visit the ebpf-tracker website">
+      <a class="preview" href="https://ebpf-tracker.givtaj.workers.dev/" aria-label="Visit the eBPF Tracker website">
         <span class="bar" aria-hidden="true"><i></i>ebpf-tracker.givtaj.workers.dev<span>Website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></span></span>
-        <img src="../../assets/sites/ebpf-tracker.webp" width="1366" height="850" alt="ebpf-tracker website preview" fetchpriority="high">
+        <img src="../../assets/sites/ebpf-tracker.webp" width="1366" height="850" alt="eBPF Tracker website preview" fetchpriority="high">
       </a>
     </section>
     <div class="story">
       <section>
         <p class="label">Why I built it</p>
-        <h2>Which file did the worker open?</h2>
-        <p>When a service reports a missing file, I want to know which process tried to open it and the exact path it used. I built ebpf-tracker to record selected Linux system calls and replay them after the container stops.</p>
-        <p>For the public example, I paired a successful open with a missing file in a synthetic Axum trace. Select either event to compare the path, process ID and kernel return value against the original JSON.</p>
+        <h2>Did the API write twice?</h2>
+        <p>When a service retries a notification, I want to know whether it wrote to the socket twice. I built eBPF Tracker to record Linux system calls inside a container and replay them after it stops.</p>
+        <p>In this test, a mock email provider dropped the first reply to POST /notify. The Node.js API retried. Both connection attempts targeted 127.0.0.1:9090. Each was followed by a 179-byte write on file descriptor 23.</p>
       </section>
-      <section>
-        <h2 class="label">In the demo</h2>
-        <dl>
-          <div><dt>Process</dt><dd>axum-worker, PID 42</dd></div>
-          <div><dt>file-open-control.txt</dt><dd>File descriptor 3</dd></div>
-          <div><dt>fixture-missing-input.txt</dt><dd>−2 (ENOENT), file not found</dd></div>
-        </dl>
-        <p class="takeaway">Linux gave the worker a descriptor for the first path. The trace leaves the contents of that file unknown.</p>
+      <section id="trace">
+        <h2 class="label">Test capture · node · PID 560 · fd 23</h2>
+        <p>Times start at capture. Open a call to see its JSON.</p>
+        <details>
+          <summary><span>+398 ms</span> <code>connect</code> <strong>EINPROGRESS</strong></summary>
+          <pre><code>{
+  &quot;type&quot;: &quot;syscall&quot;,
+  &quot;timestamp_unix_ms&quot;: 1797161327378,
+  &quot;kind&quot;: &quot;connect&quot;,
+  &quot;comm&quot;: &quot;node&quot;,
+  &quot;pid&quot;: 560,
+  &quot;fd&quot;: 23,
+  &quot;return_value&quot;: -115,
+  &quot;errno&quot;: 115,
+  &quot;address&quot;: &quot;127.0.0.1:9090&quot;
+}</code></pre>
+        </details>
+        <details>
+          <summary><span>+399 ms</span> <code>write</code> <strong>179 bytes</strong></summary>
+          <pre><code>{
+  &quot;type&quot;: &quot;syscall&quot;,
+  &quot;timestamp_unix_ms&quot;: 1797161327379,
+  &quot;kind&quot;: &quot;write&quot;,
+  &quot;comm&quot;: &quot;node&quot;,
+  &quot;pid&quot;: 560,
+  &quot;bytes&quot;: 179,
+  &quot;fd&quot;: 23,
+  &quot;return_value&quot;: 179,
+  &quot;errno&quot;: 0
+}</code></pre>
+        </details>
+        <details>
+          <summary><span>+405 ms</span> <code>connect</code> <strong>EINPROGRESS</strong></summary>
+          <pre><code>{
+  &quot;type&quot;: &quot;syscall&quot;,
+  &quot;timestamp_unix_ms&quot;: 1797161327385,
+  &quot;kind&quot;: &quot;connect&quot;,
+  &quot;comm&quot;: &quot;node&quot;,
+  &quot;pid&quot;: 560,
+  &quot;fd&quot;: 23,
+  &quot;return_value&quot;: -115,
+  &quot;errno&quot;: 115,
+  &quot;address&quot;: &quot;127.0.0.1:9090&quot;
+}</code></pre>
+        </details>
+        <details>
+          <summary><span>+405 ms</span> <code>write</code> <strong>179 bytes</strong></summary>
+          <pre><code>{
+  &quot;type&quot;: &quot;syscall&quot;,
+  &quot;timestamp_unix_ms&quot;: 1797161327385,
+  &quot;kind&quot;: &quot;write&quot;,
+  &quot;comm&quot;: &quot;node&quot;,
+  &quot;pid&quot;: 560,
+  &quot;bytes&quot;: 179,
+  &quot;fd&quot;: 23,
+  &quot;return_value&quot;: 179,
+  &quot;errno&quot;: 0
+}</code></pre>
+        </details>
+        <p class="takeaway">Linux accepted the bytes twice. The trace has no request IDs or delivery receipts, so the number of emails that arrived is still unknown.</p>
       </section>
     </div>
     <section class="resources">
       <h2 class="label">Resources</h2>
       <ul>
-        <li><a href="https://ebpf-tracker.givtaj.workers.dev/#guide">Replay locally <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
-        <li><a href="https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.5/crates/ebpf-tracker-viewer/demo-library/axum-missing-file.jsonl">Source trace <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
-        <li><a href="https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.5/docs/in-container.md">Capture guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.6/docs/in-container.md">Capture guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.6/docs/cli.md">Replay a capture <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
+        <li><a href="https://github.com/givtaj/ebpf-tracker/releases/tag/v0.2.0-alpha.6">Alpha.6 release <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
         <li><a href="https://github.com/givtaj/ebpf-tracker">Source on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></li>
       </ul>
     </section>

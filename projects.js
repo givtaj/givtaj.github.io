@@ -115,30 +115,33 @@ const projects = [
   },
   {
     slug: "ebpf-tracker",
-    name: "ebpf-tracker",
+    name: "eBPF Tracker",
+    // Session header and rows 201, 202, 204 and 205 from the API retry test capture.
+    capture: [
+      {"type":"session","timestamp_unix_ms":1797161326980,"demo_name":"application","product_name":"ebpf-tracker-agent","product_tagline":"Scoped application syscall capture"},
+      {"type":"syscall","timestamp_unix_ms":1797161327378,"kind":"connect","comm":"node","pid":560,"fd":23,"return_value":-115,"errno":115,"address":"127.0.0.1:9090"},
+      {"type":"syscall","timestamp_unix_ms":1797161327379,"kind":"write","comm":"node","pid":560,"bytes":179,"fd":23,"return_value":179,"errno":0},
+      {"type":"syscall","timestamp_unix_ms":1797161327385,"kind":"connect","comm":"node","pid":560,"fd":23,"return_value":-115,"errno":115,"address":"127.0.0.1:9090"},
+      {"type":"syscall","timestamp_unix_ms":1797161327385,"kind":"write","comm":"node","pid":560,"bytes":179,"fd":23,"return_value":179,"errno":0}
+    ],
     accent: "#89b6ff",
     category: "Linux system calls",
-    question: "Which file did the worker open?",
-    summary: "Replay two file opens from a Rust service and compare what Linux returned for each path.",
+    question: "Did the API write twice?",
+    summary: "Watch a Node.js API retry a notification. Linux records two 179-byte writes, 6 ms apart.",
     website: "https://ebpf-tracker.givtaj.workers.dev/",
     live: "https://ebpf-tracker.givtaj.workers.dev/#explorer",
-    action: "Explore trace",
+    action: "Open explorer",
     repo: "https://github.com/givtaj/ebpf-tracker",
-    description: "Follow a synthetic Axum worker trace in ebpf-tracker. Compare a successful Linux file open with an ENOENT result and inspect the original JSON.",
+    description: "Inspect four Linux system calls from a Node.js retry in eBPF Tracker. Two writes succeeded 6 ms apart. Did the email arrive?",
     paragraphs: [
-      "When a service reports a missing file, I want to know which process tried to open it and the exact path it used. I built ebpf-tracker to record selected Linux system calls and replay them after the container stops.",
-      "For the public example, I paired a successful open with a missing file in a synthetic Axum trace. Select either event to compare the path, process ID and kernel return value against the original JSON."
+      "When a service retries a notification, I want to know whether it wrote to the socket twice. I built eBPF Tracker to record Linux system calls inside a container and replay them after it stops.",
+      "In this test, a mock email provider dropped the first reply to POST /notify. The Node.js API retried. Both connection attempts targeted 127.0.0.1:9090. Each was followed by a 179-byte write on file descriptor 23."
     ],
-    evidence: [
-      ["Process", "axum-worker, PID 42"],
-      ["file-open-control.txt", "File descriptor 3"],
-      ["fixture-missing-input.txt", "−2 (ENOENT), file not found"]
-    ],
-    takeaway: "Linux gave the worker a descriptor for the first path. The trace leaves the contents of that file unknown.",
+    takeaway: "Linux accepted the bytes twice. The trace has no request IDs or delivery receipts, so the number of emails that arrived is still unknown.",
     resources: [
-      ["Replay locally", "https://ebpf-tracker.givtaj.workers.dev/#guide"],
-      ["Source trace", "https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.5/crates/ebpf-tracker-viewer/demo-library/axum-missing-file.jsonl"],
-      ["Capture guide", "https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.5/docs/in-container.md"]
+      ["Capture guide", "https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.6/docs/in-container.md"],
+      ["Replay a capture", "https://github.com/givtaj/ebpf-tracker/blob/v0.2.0-alpha.6/docs/cli.md"],
+      ["Alpha.6 release", "https://github.com/givtaj/ebpf-tracker/releases/tag/v0.2.0-alpha.6"]
     ]
   },
   {
@@ -146,25 +149,25 @@ const projects = [
     name: "Daedlo",
     accent: "#7bf0c4",
     category: "Browser testing",
-    question: "Did the change survive a reload?",
-    summary: "The app says “Saved.” Reload the page and compare what you see with an independent API read.",
+    question: "Did the retry save a second copy?",
+    summary: "Retry a Roots check-in after a lost reply. Reload the page and see how many records the app saved.",
     website: "https://daedlo.com/",
-    live: "https://daedlo.com/demo.html#roots-recording",
-    action: "View recording",
+    live: "https://daedlo.com/checkin",
+    action: "Replay check-in",
     repo: "https://github.com/givtaj/daedlo",
-    description: "See how Daedlo verifies a browser save. Compare the steps that ran, the entry the app displayed and the record an independent API read found.",
+    description: "Replay a Roots check-in in Daedlo. Two requests left one saved record. See why a missing note in the API response changes the verdict to unknown.",
     paragraphs: [
-      "I built Daedlo to answer three questions about a browser test. Did the steps run? What did the app show? What did it actually store?",
-      "In a recorded Roots test with synthetic data, I followed a keyboard save from the browser to the Journal. An independent API read found one new row. Reloading brought back the same entry without another write."
+      "A browser can lose the reply after the server saves a change. I built Daedlo to check what the app kept, even when the browser can’t tell whether the save worked.",
+      "In a Roots test with synthetic data, I dropped the reply and retried with the same request ID. After a reload, an independent API read found one active check-in. Its ID, date, feeling and note all matched."
     ],
     evidence: [
-      ["Browser", "10 of 10 steps completed"],
-      ["App", "The Journal displayed the entry."],
-      ["Independent read", "1 new row, still there after reload"]
+      ["Save attempts", "2 requests · same ID"],
+      ["Independent API read", "1 matching check-in"],
+      ["Writes on reload", "0"]
     ],
-    takeaway: "The same row survived a reload, and the reload caused no additional writes.",
+    takeaway: "Choose “Missing note” to remove the note from a copy of the API response. Daedlo reports “Unknown” even though the stored note is intact.",
     resources: [
-      ["Try the save press", "https://daedlo.com/"],
+      ["Check-in evidence", "https://daedlo.com/checkin-evidence.json"],
       ["Run the sample", "https://daedlo.com/#run"],
       ["Documentation", "https://daedlo.com/docs"]
     ]

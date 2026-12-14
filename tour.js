@@ -45,9 +45,9 @@
       events:['Worker A has four queued tasks','Worker B takes two tasks from A','Each worker now has two queued tasks']
     },
     {
-      slug:'daedlo', feature:'Save verification',
+      slug:'daedlo', feature:'Roots check-in',
       hue:[.04,.84,.53], angle:0, tilt:.25, radius:.95,
-      events:['Edit a name','Click Save','Reload the page','Verify the stored name']
+      events:['Save a Roots check-in','The reply never arrives','Retry with the same request ID','One matching check-in after reload']
     },
     {
       slug:'stoplight', feature:'Request interception',
@@ -60,9 +60,9 @@
       events:['Concurrent clients send requests to four endpoints']
     },
     {
-      slug:'ebpf-tracker', feature:'Linux system calls',
+      slug:'ebpf-tracker', feature:'API retry trace',
       hue:[.09,.29,1], angle:0, tilt:.25, radius:.95,
-      events:['API · open a file','Worker · connect to a socket','Logger · write to the log']
+      events:['Node.js · PID 560 · fd 23','First write · 179 bytes at +399 ms','Retry · 179 bytes at +405 ms']
     }
   ].map(scene => {
     const project = projects.find(p => p.slug === scene.slug);
@@ -118,6 +118,11 @@
     if (!toggle.hidden) previewSite(preview.inert);
   };
 
+  function updateTryLabel() {
+    if (scenes[current].capture) tryLabel.textContent='Replay trace';
+    else tryLabel.textContent=current || !draw ? 'Try simulation' : 'Explore in 3D';
+  }
+
   function showScene(index,lab) {
     const scene=scenes[index];
     const changed=current!==index;
@@ -134,8 +139,10 @@
       headline.textContent=scene.name;
       summary.textContent=scene.summary;
       actionText.textContent=scene.action;
-      action.href=labLink.href=scene.url;
-      labLink.textContent=index?'Live demo ↗':'Full story ↓';
+      action.href=scene.url;
+      labLink.href=scene.capture ? './projects/'+scene.slug+'/index.html#trace' : scene.url;
+      labLink.textContent=scene.capture ? 'Inspect calls →' : index ? 'Live demo ↗' : 'Full story ↓';
+      $('.sim-header span').textContent=scene.capture ? 'Test capture' : 'Simulation';
       if (index) {
         $('.product-site').href=scene.website;
         $('.product-site').setAttribute('aria-label','Visit the '+scene.name+' website');
@@ -146,7 +153,7 @@
       // Match the tab order to the primary action shown on the left.
       if (index && action.nextElementSibling===tryIt) action.before(tryIt);
       if (!index && tryIt.nextElementSibling===action) action.after(tryIt);
-      tryLabel.textContent=index || !draw ? 'Try simulation' : 'Explore in 3D';
+      updateTryLabel();
       [...$('.scene-list').children].forEach((item,i)=>item.setAttribute('aria-current',String(i===index)));
     }
     toggle.hidden=!index||lab;
@@ -154,7 +161,7 @@
     const fromArchive=origin.matches('.scene-jump,.technology-links a,.end-links a');
     const leaving=!lab&&example&&simulation.contains(origin);
     if (changed||Boolean(example)!==lab) {
-      example=lab ? createExample(index,invalidate) : null;
+      example=lab ? createExample(index,invalidate,scene.capture) : null;
       hero.classList.toggle('lab',lab);
       simulation.hidden=!lab;
     }
@@ -387,7 +394,7 @@
     draw=renderer;
     hero.classList.toggle('live',Boolean(draw));
     hero.classList.toggle('schematic',!draw);
-    tryLabel.textContent=current || !draw ? 'Try simulation' : 'Explore in 3D';
+    updateTryLabel();
     invalidate();
   }
   function startRenderer() {
