@@ -109,6 +109,11 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .playable:has(a:first-child:hover) img { transform: translateY(-4px); }
 }
+#next-read .project-actions {
+  max-width: 24rem;
+  column-gap: clamp(.5rem, 15cqw - 2rem, 1.4rem);
+}
+#next-read .project-actions a:nth-child(2) { color: var(--accent); }
 @media (min-width: 741px) {
   #next-read {
     grid-column: 1 / -1;
@@ -147,9 +152,8 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
 .pi-sample img:first-child { width: min(68%, 253px); border-radius: 7px; }
 #pi-menu-monitor p { margin-block: .7rem .55rem; }
 #pi-menu-monitor .project-actions { display: flex; align-items: center; gap: 0 1.4rem; }
-#pi-menu-monitor .project-actions a { color: var(--accent); }
-#pi-menu-monitor .project-actions a:is(:hover, :focus-visible) { color: var(--text); }
-#pi-menu-monitor .project-actions span { color: var(--muted); font-size: .9rem; }
+#pi-menu-monitor .project-actions a:first-child { color: var(--accent); }
+#pi-menu-monitor .project-actions a:is(:hover, :focus-visible) { text-decoration: underline; }
 @media (max-width: 680px) {
   #pi-menu-monitor { grid-template-columns: minmax(0, 1fr); }
   .pi-sample { height: min(55vw, 225px); }
