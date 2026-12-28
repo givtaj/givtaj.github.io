@@ -316,27 +316,42 @@
       <h2 id="labs-title">Labs &amp; games<span aria-hidden="true">.</span></h2>
       <div class="project-grid">
         <article class="city-study" id="barcelona-city-lab" aria-labelledby="barcelona-city-lab-title" style="--accent: #93e8c1">
-          <a class="heatmap" href="./assets/sites/barcelona-shade.webp" aria-label="Open the full-resolution Barcelona bench shade heatmap">
-            <img src="./assets/sites/barcelona-shade.webp" width="2817" height="2481" loading="lazy" decoding="async" alt="Five proposed canopy sites on a map of direct sunlight in Barcelona. Platja de la Barceloneta is selected. Blue marks more shade and red marks more sun.">
-          </a>
+          <figure class="bench-map">
+            <a class="heatmap" href="https://givtaj.github.io/barcelona-city-lab/?view=heatmap" aria-label="Explore the all-day bench shade heatmap at Platja de la Barceloneta">
+              <img src="./assets/sites/barcelona-shade.webp" width="2817" height="2481" loading="lazy" decoding="async" alt="Five proposed canopy sites on a map of direct sunlight in Barcelona. Platja de la Barceloneta is selected. Blue marks more shade and red marks more sun.">
+            </a>
+            <figcaption class="map-credits">
+              <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · Ajuntament de Barcelona, Open Data BCN and ICGC (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · Adapted by <a href="https://github.com/givtaj/barcelona-city-lab/blob/main/NOTICE.md">Barcelona City Lab</a>.
+            </figcaption>
+          </figure>
           <div class="city-caption">
             <div>
               <span class="map-label">Shade heatmap</span>
               <h3 id="barcelona-city-lab-title">Barcelona City Lab</h3>
-              <p>Which benches would gain the most shade from a single canopy? The model ranks Platja de la Barceloneta first, with an average of 2 h 49 min of extra shade across 11 bench points.</p>
+              <p>Which benches would gain the most shade from one canopy? In the simulation for <time datetime="2026-07-15">15 July 2026</time>, Platja de la Barceloneta ranked first, averaging <time datetime="PT2H49M">2 h 49 min</time> of extra shade across 11 bench points.</p>
               <div class="project-actions">
-                <a href="https://givtaj.github.io/barcelona-city-lab/" aria-label="Open simulator in Barcelona City Lab">Open simulator <svg aria-hidden="true"><use href="#external"/></svg></a>
-                <a href="./assets/sites/barcelona-shade.webp">Full heatmap <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a href="https://givtaj.github.io/barcelona-city-lab/?view=heatmap" aria-label="Live heatmap · Barcelona City Lab">Live heatmap <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <a href="./assets/sites/barcelona-shade.webp" aria-label="Full image of the Barcelona bench shade heatmap">Full image <svg aria-hidden="true"><use href="#arrow"/></svg></a>
                 <a href="https://github.com/givtaj/barcelona-city-lab" aria-label="Barcelona City Lab source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
               </div>
             </div>
-            <a class="waterfront" href="./assets/sites/barcelona-city-lab.webp">
-              <img src="./assets/sites/barcelona-city-lab.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
-              <span>Waterfront in 3D <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-            </a>
-            <details class="map-credits">
-              <summary>Map credits</summary>
-              <p><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · Ajuntament de Barcelona, Open Data BCN and ICGC (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Adapted by <a href="https://github.com/givtaj/barcelona-city-lab/blob/main/NOTICE.md">Barcelona City Lab</a>.</p>
+            <div class="city-views" role="group" aria-label="More views in Barcelona City Lab">
+              <a href="https://givtaj.github.io/barcelona-city-lab/?view=pedestrians" aria-label="Pedestrian map · Midday sun and foot traffic">
+                <img src="./assets/sites/barcelona-pedestrians.webp" width="576" height="360" loading="lazy" decoding="async" alt="">
+                <span>Pedestrian map <svg aria-hidden="true"><use href="#external"/></svg></span>
+              </a>
+              <a href="https://givtaj.github.io/barcelona-city-lab/?view=passeig-de-gracia" aria-label="3D canopy · Passeig de Gràcia">
+                <img src="./assets/sites/barcelona-canopy.webp" width="576" height="360" loading="lazy" decoding="async" alt="">
+                <span>3D canopy <svg aria-hidden="true"><use href="#external"/></svg></span>
+              </a>
+              <a href="https://givtaj.github.io/barcelona-city-lab/" aria-label="Waterfront · Explore Barcelona in 3D">
+                <img src="./assets/sites/barcelona-city-lab.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+                <span>Waterfront <svg aria-hidden="true"><use href="#external"/></svg></span>
+              </a>
+            </div>
+            <details class="city-images">
+              <summary>Full-size screenshots</summary>
+              <p><a href="https://raw.githubusercontent.com/givtaj/barcelona-city-lab/main/docs/media/priority.png">Pedestrian map</a> · <a href="https://raw.githubusercontent.com/givtaj/barcelona-city-lab/main/docs/media/passeig-de-gracia.png">3D canopy</a> · <a href="./assets/sites/barcelona-city-lab.webp">Waterfront</a></p>
             </details>
           </div>
         </article>

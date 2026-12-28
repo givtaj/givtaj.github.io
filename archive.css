@@ -181,7 +181,8 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
   outline-offset: -1px;
   border-radius: 8px;
 }
-.heatmap { display: block; cursor: zoom-in; }
+.bench-map { margin: 0; min-width: 0; }
+.heatmap { display: block; }
 .heatmap img { border-radius: 6px; }
 .map-label {
   display: block;
@@ -194,33 +195,39 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
 }
 .city-caption .project-actions { display: flex; gap: 0 clamp(1rem, 1.5vw, 1.4rem); }
 .city-caption .project-actions a:first-child { color: var(--accent); }
-.waterfront {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  margin-top: 1.25rem;
+.city-caption { container-type: inline-size; }
+.city-caption time { white-space: nowrap; }
+.city-views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 3cqw, 1.2rem);
+  margin-top: 1rem;
   border-top: 1px solid var(--line);
-  padding-top: 1.5rem;
-  width: 100%;
+  padding-top: 1.25rem;
 }
-.waterfront img { width: clamp(95px, 42%, 186px); }
-.waterfront span {
+.city-views a { display: grid; align-content: start; gap: .55rem; }
+.city-views span {
   display: flex;
   align-items: center;
-  gap: .45rem;
-  font-size: .92rem;
+  gap: .3rem;
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.city-views svg { width: 1em; height: 1em; color: var(--accent); flex: none; }
+@container (max-width: 25rem) {
+  .city-views { grid-template-columns: 1fr; }
+  .city-views a { grid-template-columns: 30% 1fr; align-items: center; gap: 1rem; }
 }
 .city-study a:is(:hover, :focus-visible) img { outline-color: var(--accent); }
-.map-credits { color: var(--muted); font-size: .87rem; margin-top: .75rem; }
-.map-credits summary { width: fit-content; padding-block: .55rem; cursor: pointer; }
-.map-credits summary:hover { color: var(--text); }
-.map-credits p { margin-block: 0; font-size: inherit; }
-.map-credits a { text-decoration: underline; text-underline-offset: .15em; }
+.map-credits, .city-images { color: var(--muted); font-size: .875rem; margin-top: .75rem; }
+.city-images summary { width: fit-content; padding-block: .65rem; cursor: pointer; }
+.city-images summary:hover { color: var(--text); }
+.city-images p { margin-block: 0; font-size: inherit; }
+.map-credits a, .city-images a { text-decoration: underline; text-underline-offset: .15em; }
 @media (max-width: 1150px) {
   .project-grid .city-study { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
 }
 @media (max-width: 960px) {
   .project-grid .city-study { grid-template-columns: minmax(0, 1fr); }
-  .waterfront img { width: clamp(85px, 35%, 150px); }
-  .waterfront { margin-top: 1rem; padding-top: 1.25rem; }
 }
