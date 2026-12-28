@@ -277,7 +277,7 @@
 
     <section class="projects wrap" id="basketball" aria-labelledby="basketball-title">
       <h2 id="basketball-title">Basketball<span aria-hidden="true">.</span></h2>
-      <p>I used to play basketball professionally. Now I build software to explore the game I love.</p>
+      <p>Basketball has been part of my life since childhood, including my years as a professional player. These projects bring together my experience on the court and in software engineering.</p>
       <div class="project-grid">
         <article id="ballfeed" aria-labelledby="ballfeed-title" style="--accent: #ffb083">
           <a class="case-study" href="https://ballfeed.givtaj.workers.dev/">
@@ -295,7 +295,86 @@
           </a>
           <p>Replay an NBA game shot by shot and see when the lead changed hands.</p>
         </article>
+        <article class="playable" id="next-read" aria-labelledby="next-read-title" style="--accent: #ffad80">
+          <img src="./assets/sites/next-read.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
+          <div>
+            <h3 id="next-read-title">Next Read</h3>
+            <p>Beat your defender with a double crossover. Drive to the rim or kick it out to the corner.</p>
+            <div class="project-actions">
+              <a href="https://givtaj.github.io/next-read/" aria-label="Play 3×3 · Next Read">Play 3×3 <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://givtaj.github.io/next-read/?mode=3x3&amp;view=moves&amp;chapter=double" aria-label="Watch crossover in Next Read">Watch crossover <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://github.com/givtaj/next-read" aria-label="Next Read source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+            </div>
+          </div>
+        </article>
       </div>
+    </section>
+
+    <section class="projects wrap" id="labs" aria-labelledby="labs-title">
+      <h2 id="labs-title">Labs &amp; games<span aria-hidden="true">.</span></h2>
+      <div class="project-grid">
+        <article class="city-study" id="barcelona-city-lab" aria-labelledby="barcelona-city-lab-title" style="--accent: #93e8c1">
+          <a class="heatmap" href="./assets/sites/barcelona-shade.webp" aria-label="Open the full-resolution Barcelona bench shade heatmap">
+            <img src="./assets/sites/barcelona-shade.webp" width="2817" height="2481" loading="lazy" decoding="async" alt="Five proposed canopy sites on a map of direct sunlight in Barcelona. Platja de la Barceloneta is selected. Blue marks more shade and red marks more sun.">
+          </a>
+          <div class="city-caption">
+            <div>
+              <span class="map-label">Shade heatmap</span>
+              <h3 id="barcelona-city-lab-title">Barcelona City Lab</h3>
+              <p>Which benches would gain the most shade from a single canopy? The model ranks Platja de la Barceloneta first, with an average of 2 h 49 min of extra shade across 11 bench points.</p>
+              <div class="project-actions">
+                <a href="https://givtaj.github.io/barcelona-city-lab/" aria-label="Open simulator in Barcelona City Lab">Open simulator <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <a href="./assets/sites/barcelona-shade.webp">Full heatmap <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a href="https://github.com/givtaj/barcelona-city-lab" aria-label="Barcelona City Lab source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+              </div>
+            </div>
+            <a class="waterfront" href="./assets/sites/barcelona-city-lab.webp">
+              <img src="./assets/sites/barcelona-city-lab.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+              <span>Waterfront in 3D <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            <details class="map-credits">
+              <summary>Map credits</summary>
+              <p><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · Ajuntament de Barcelona, Open Data BCN and ICGC (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Adapted by <a href="https://github.com/givtaj/barcelona-city-lab/blob/main/NOTICE.md">Barcelona City Lab</a>.</p>
+            </details>
+          </div>
+        </article>
+        <article class="playable" id="strafe-lab" aria-labelledby="strafe-lab-title" style="--accent: #83e7fb">
+          <img src="./assets/sites/strafe-lab.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <div>
+            <h3 id="strafe-lab-title">Strafe Lab</h3>
+            <p>Add 200 ms of lag. Why does your character still move the instant you press a key?</p>
+            <div class="project-actions">
+              <a href="https://givtaj.github.io/strafe-lab/prediction.html" aria-label="Try it on desktop · Strafe Lab">Try it on desktop <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://github.com/givtaj/strafe-lab" aria-label="Strafe Lab source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="playable" id="harbor-blackout" aria-labelledby="harbor-blackout-title" style="--accent: #ffd18a">
+          <img src="./assets/sites/harbor-blackout.webp" width="864" height="540" loading="lazy" decoding="async" alt="">
+          <div>
+            <h3 id="harbor-blackout-title">Harbor Blackout</h3>
+            <p>Ten minutes to get the ferry out. Five locals are helping. One is trying to sink it.</p>
+            <div class="project-actions">
+              <a href="https://givtaj.github.io/harbor-blackout/" aria-label="Play The Last Ferry · Harbor Blackout">Play The Last Ferry <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://github.com/givtaj/harbor-blackout" aria-label="Harbor Blackout source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <article id="pi-menu-monitor" aria-labelledby="pi-title">
+        <a class="pi-sample" href="./assets/sites/pi-menu-monitor.png" aria-label="View the full Pi Menu Monitor panel with sample data">
+          <img src="./assets/sites/pi-menu-bar.png" width="506" height="60" alt="" loading="lazy" decoding="async">
+          <img src="./assets/sites/pi-menu-monitor.png" width="700" height="1062" alt="" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3 id="pi-title">Pi Menu Monitor</h3>
+          <p>Check CPU, memory, temperature and CI activity on your Raspberry Pi from a native Swift app in the macOS menu bar.</p>
+          <div class="project-actions">
+            <a href="./assets/sites/pi-menu-monitor.png">View sample panel <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <span>Local preview</span>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="about wrap" id="about" aria-labelledby="about-title">
@@ -306,6 +385,17 @@
         <p>When I design an API, I ask how we’ll know what happened if a request fails halfway through.</p>
         <p>I built <strong>SleepAPI</strong> to reproduce a lost reply. With <strong>eBPF Tracker</strong>, I can trace the retry down to the Linux system calls. With <strong>Daedlo</strong>, I can check what the app saved.</p>
         <p>In <strong>SeeRunTime</strong>, I turn runtime behavior into interactive lessons. You can follow a callback through the Node.js event loop or watch Rust’s Tokio runtime share tasks between workers.</p>
+        <p>I’m a Raspberry Pi fan. I built <strong>Pi Menu Monitor</strong> to check on mine from the Mac menu bar.</p>
+      </div>
+      <div class="milestones">
+        <div>
+          <h3>Competitive gaming <span>· <time datetime="2004">2004</time></span></h3>
+          <p>Former professional Counter-Strike player. Competed at ESWC 2004 in France.</p>
+        </div>
+        <div>
+          <h3>Award-winning innovation <span>· <time datetime="2020">2020</time></span></h3>
+          <p>Built the Garage Museum VR experience in Moscow as its sole developer. The project received a Bronze Stevie Award for Most Valuable Technical Innovation.</p>
+        </div>
       </div>
       <div id="technology-map" hidden>
         <div class="technology-header">
