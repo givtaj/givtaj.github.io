@@ -106,10 +106,10 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
 }
 .playable .project-actions a + a { position: relative; }
 .playable:has(a:first-child:is(:hover, :focus-visible)) > img,
-.ioquake-preview:is(:hover, :focus-visible) img { outline-color: var(--accent); }
+.project-actions a:is(:hover, :focus-visible) img { outline-color: var(--accent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .playable:has(a:first-child:hover) > img,
-  .ioquake-preview:hover img { transform: translateY(-4px); }
+  .project-actions a:hover img { transform: translateY(-4px); }
 }
 #strafe-lab > div {
   display: grid;
@@ -127,8 +127,8 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
   min-width: 0;
   color: var(--accent);
 }
-.ioquake-preview img { margin-bottom: 0; border-radius: 8px; }
-.ioquake-preview span { display: flex; align-items: center; gap: .45rem; line-height: 1.35; }
+.project-actions img { margin-bottom: 0; border-radius: 8px; }
+.project-actions :is(.ioquake-preview, .mode-preview) span { display: flex; align-items: center; gap: .45rem; line-height: 1.35; }
 .ioquake-preview svg { flex: none; }
 @container (min-width: 34rem) {
   #strafe-lab > div {
@@ -139,11 +139,22 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
   #strafe-lab .ioquake-preview { grid-column: 4; grid-row: 1 / 4; align-self: end; gap: 0; }
   .ioquake-preview span { min-height: 44px; }
 }
+#next-read > div { container-type: inline-size; }
 #next-read .project-actions {
-  max-width: 24rem;
-  column-gap: clamp(.5rem, 15cqw - 2rem, 1.4rem);
+  --mode-gap: clamp(.65rem, 1.4vw, 1.25rem);
+  max-width: 29rem;
+  column-gap: var(--mode-gap);
 }
-#next-read .project-actions a:nth-child(2) { color: var(--accent); }
+#next-read .mode-preview {
+  flex: 0 0 calc((100% - var(--mode-gap)) / 2);
+  min-width: 0;
+  flex-direction: column;
+  color: var(--accent);
+}
+@container (max-width: 20.5rem) {
+  #next-read .project-actions a:not(.mode-preview) { font-size: .85rem; gap: .3rem; }
+  #next-read .project-actions a:not(.mode-preview) svg { width: .95em; height: .95em; }
+}
 @media (min-width: 741px) {
   #next-read {
     grid-column: 1 / -1;
