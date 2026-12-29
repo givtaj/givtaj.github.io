@@ -109,10 +109,12 @@ body:has(.try:not([hidden])) .project-actions .scene-jump { display: inline-flex
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .playable:has(a:first-child:hover) img { transform: translateY(-4px); }
 }
+#strafe-lab .project-actions,
 #next-read .project-actions {
   max-width: 24rem;
   column-gap: clamp(.5rem, 15cqw - 2rem, 1.4rem);
 }
+#strafe-lab .project-actions a:nth-child(2),
 #next-read .project-actions a:nth-child(2) { color: var(--accent); }
 @media (min-width: 741px) {
   #next-read {
